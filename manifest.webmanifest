@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Le calendrier de Cécile",
+  "short_name": "Cécile",
+  "description": "Un calendrier de l'avent rempli de bouquets, de mots et de petits secrets, pour Cécile.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120b22",
+  "theme_color": "#1b1030",
+  "categories": ["lifestyle", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

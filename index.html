@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le calendrier de Cécile ♥</title>
+<meta name="description" content="Un calendrier de l'avent rempli de bouquets, de mots et de petits secrets, pour Cécile.">
+<meta name="theme-color" content="#1b1030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cécile">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="advent.css">
+</head>
+<body data-theme="rose">
+  <div id="desktop">
+    <div id="icons"></div>
+    <div id="windows"></div>
+    <div id="wallpaper-note">pour Cécile <span>♥</span></div>
+  </div>
+
+  <div id="taskbar">
+    <button id="start-button"><span class="start-glyph">▦</span> Démarrer</button>
+    <div id="task-buttons"></div>
+    <div id="tray"><span id="clock"></span></div>
+  </div>
+
+  <div id="start-menu" hidden>
+    <div class="start-side"><span>Cécile<span class="side-num">95</span></span></div>
+    <div class="start-items"></div>
+  </div>
+
+  <div id="shutdown" hidden>
+    <div class="shutdown-card">
+      <div class="shutdown-heart">♥</div>
+      <h1>À bientôt, Cécile</h1>
+      <p>Merci d'avoir ouvert ce petit cadeau.</p>
+      <button class="win-button" id="restart-button">Réveiller le bureau</button>
+    </div>
+  </div>
+
+  <div id="advent" hidden>
+    <header class="advent-head">
+      <p class="advent-kicker">Pour Cécile</p>
+      <h1>Le calendrier de l'avent</h1>
+      <p class="advent-sub" id="advent-sub"></p>
+      <div class="advent-progress"><b id="advent-open-count">0</b> / 24 cases ouvertes</div>
+    </header>
+    <main class="advent-grid" id="advent-grid" aria-label="Les 24 cases du calendrier"></main>
+    <footer class="advent-foot">
+      <button class="advent-btn gold" id="advent-bureau" type="button" hidden>Ouvrir le bureau ♥</button>
+      <button class="advent-btn" id="advent-install" type="button" hidden>Installer l'appli</button>
+      <button class="advent-btn ghost" id="advent-info" type="button">Comment ça marche ?</button>
+    </footer>
+  </div>
+
+  <div id="gift" hidden>
+    <div class="gift-card" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+      <div class="gift-top">
+        <span id="gift-day">Jour 1 / 24</span>
+        <button id="gift-close" type="button" aria-label="Fermer">×</button>
+      </div>
+      <h2 id="gift-title"></h2>
+      <p class="gift-intro" id="gift-intro"></p>
+      <div class="gift-body" id="gift-body"></div>
+      <div class="gift-foot" id="gift-foot"></div>
+    </div>
+  </div>
+
+  <div id="advent-toast" role="status" aria-live="polite"></div>
+  <div id="toast" hidden></div>
+
+  <script src="bouquet-engine.js"></script>
+  <script src="rubik.js"></script>
+  <script src="apps.js"></script>
+  <script src="advent-data.js"></script>
+  <script src="desktop.js"></script>
+  <script src="advent.js"></script>
+</body>
+</html>

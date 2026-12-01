@@ -1,4 +1,4 @@
-const CACHE = "cecile-calendrier-v2";
+const CACHE = "cecile-calendrier-v3";
 
 const ASSETS = [
   "./",

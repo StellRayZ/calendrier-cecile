@@ -7,6 +7,7 @@
   const STORAGE_OPENED = "cecile-advent-opened";
   const STORAGE_DONE = "cecile-advent-desktop";
   const STORAGE_PREVIEW = "cecile-advent-preview";
+  const FORCE_ALL_OPEN = true;
 
   const advent = document.getElementById("advent");
   const grid = document.getElementById("advent-grid");
@@ -68,7 +69,7 @@
   }
 
   function isUnlocked(day, now) {
-    return isPreview() || now.getTime() >= unlockAt(day).getTime();
+    return FORCE_ALL_OPEN || isPreview() || now.getTime() >= unlockAt(day).getTime();
   }
 
   function isToday(day, now) {
@@ -101,7 +102,9 @@
     if (openCount) openCount.textContent = String(count);
 
     if (sub) {
-      if (now.getTime() < start.getTime()) {
+      if (FORCE_ALL_OPEN) {
+        sub.textContent = "Toutes les cases sont ouvertes. Une fleur par jour, jusqu'au bouquet final.";
+      } else if (now.getTime() < start.getTime()) {
         const left = Math.max(1, Math.ceil((start.getTime() - now.getTime()) / DAY_MS));
         sub.textContent = left <= 1
           ? "Le calendrier s'ouvre demain. Une case par jour, jusqu'à Noël."

@@ -1,7 +1,5 @@
 // Les 24 cases du calendrier de Cécile.
-// Tout se personnalise ici : change les textes, l'ordre, les cadeaux.
-// kind: "app" (bouquet, music, game, rubik, journal, letter, secret),
-//       "note", "riddle", "souvenir", "desktop".
+// Une fleur par jour, jusqu'au bouquet final du 24.
 
 window.ADVENT_DATA = {
   year: 2026,
@@ -12,169 +10,193 @@ window.ADVENT_DATA = {
       kind: "app",
       appId: "bouquet",
       args: { index: 0 },
-      title: "Lys blancs & lisianthus",
-      intro: "Bienvenue dans ton calendrier, Cécile. Une case par jour, jusqu'à Noël. On commence tout en douceur, avec un bouquet clair comme le matin."
+      title: "Un lys blanc",
+      intro: "Bienvenue dans ton calendrier, Cécile. Une case par jour, une fleur à la fois. On commence tout doucement, avec un lys blanc comme le matin."
     },
     {
       day: 2,
-      kind: "note",
-      title: "Un petit mot",
-      text: "Pas de grande mise en scène aujourd'hui : juste un mot pour te rappeler que tu rends les choses plus belles, même quand tu ne fais rien de spécial. ♥"
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 1 },
+      title: "Une marguerite",
+      intro: "Deuxième jour, deuxième fleur. Une petite marguerite qui suit le soleil, même quand il se cache."
     },
     {
       day: 3,
       kind: "app",
       appId: "bouquet",
-      args: { index: 1 },
-      title: "Roses rouges",
-      intro: "Les classiques. Ceux qu'on offre quand les mots ne suffisent pas."
+      args: { index: 2 },
+      title: "Deux tulipes",
+      intro: "Elles se penchent l'une vers l'autre dès qu'il y a du vent. Je trouvais que ça nous ressemblait."
     },
     {
       day: 4,
       kind: "app",
-      appId: "music",
-      title: "Ta première playlist",
-      intro: "Un peu de musique pour accompagner ce début de décembre. Colle ton lien Spotify dans le lecteur, ou ajoute un fichier."
+      appId: "bouquet",
+      args: { index: 3 },
+      title: "Une rose seule",
+      intro: "Une rose, juste une. Pour te rappeler qu'on n'a pas besoin de beaucoup pour dire beaucoup."
     },
     {
       day: 5,
-      kind: "riddle",
-      title: "Devinette",
-      text: "Je suis fait de pétales et de silence. Je ne parle pas, mais je dis tout. Qui suis-je ?",
-      answer: "Un bouquet. Évidemment."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 4 },
+      title: "Premier bouquet",
+      intro: "Premier vrai bouquet : lys, marguerites et lisianthus. Ça commence à ressembler à un jardin."
     },
     {
       day: 6,
       kind: "app",
       appId: "bouquet",
-      args: { index: 2 },
-      title: "Tournesols & soleil d'automne",
-      intro: "Un peu de soleil à garder sur le bureau, même quand le ciel est gris."
+      args: { index: 5 },
+      title: "Roses rouges",
+      intro: "Les classiques. Ceux qu'on offre quand les mots ne suffisent pas."
     },
     {
       day: 7,
       kind: "app",
-      appId: "game",
-      title: "La chasse aux cœurs",
-      intro: "30 secondes pour attraper un maximum de cœurs. Petit entraînement avant les vrais."
+      appId: "bouquet",
+      args: { index: 6 },
+      title: "Tournesols",
+      intro: "Un peu de soleil à garder sur le bureau, même quand le ciel est gris."
     },
     {
       day: 8,
-      kind: "note",
-      title: "Une pensée",
-      text: "Si je pouvais t'offrir une journée, elle commencerait par un rayon de soleil sur ton réveil et finirait par un fou rire. En attendant, garde celle-ci."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 7 },
+      title: "Pivoines",
+      intro: "Des pétales un peu froissés, comme les bonnes journées qui restent."
     },
     {
       day: 9,
       kind: "app",
       appId: "bouquet",
-      args: { index: 3 },
-      title: "Pivoines rose poudré",
-      intro: "Des pétales un peu froissés, comme les bonnes journées qui restent."
+      args: { index: 8 },
+      title: "Lavande et bleuets",
+      intro: "Un bouquet des champs, pour les promenades qu'on n'a pas encore faites."
     },
     {
       day: 10,
-      kind: "souvenir",
-      title: "Souvenir",
-      text: "Les meilleures choses ne se prévoient pas toujours. Parfois, elles arrivent juste parce qu'on était là au bon moment.",
-      glyph: "❀"
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 9 },
+      title: "Lisianthus",
+      intro: "Dixième jour. Le bouquet s'épaissit, les tiges se serrent un peu plus."
     },
     {
       day: 11,
       kind: "app",
       appId: "bouquet",
-      args: { index: 4 },
-      title: "Lavande & bleuets",
-      intro: "Un bouquet des champs, pour les promenades qu'on n'a pas encore faites."
+      args: { index: 10 },
+      title: "Roses et pivoines",
+      intro: "Deux familles qui s'entendent trop bien. Un peu comme nous."
     },
     {
       day: 12,
       kind: "app",
-      appId: "music",
-      title: "Deuxième playlist",
-      intro: "La musique du jour 12. À écouter fort ou tout doucement, selon l'humeur."
+      appId: "bouquet",
+      args: { index: 11 },
+      title: "Soleil d'automne",
+      intro: "Tournesols tardifs, graines pleines d'histoires. Prends ton temps."
     },
     {
       day: 13,
-      kind: "note",
-      title: "Tu es déjà beaucoup",
-      text: "Tu n'as pas besoin de faire beaucoup pour être aimée. Tu es déjà beaucoup, exactement comme tu es."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 12 },
+      title: "Lys et lisianthus",
+      intro: "Un bouquet droit et clair, qui tient debout sans rien dire."
     },
     {
       day: 14,
       kind: "app",
       appId: "bouquet",
-      args: { index: 5 },
+      args: { index: 13 },
       title: "Tulipes du printemps",
       intro: "Le premier bouquet de la saison, celui qui fait sourire avant même qu'on parle."
     },
     {
       day: 15,
       kind: "app",
-      appId: "rubik",
-      title: "Le Rubik 3×3",
-      intro: "Un petit casse-tête pour occuper tes doigts. Tu n'es pas obligée de le finir aujourd'hui."
+      appId: "bouquet",
+      args: { index: 14 },
+      title: "Grand bouquet blanc",
+      intro: "Palier suivant : le vase s'agrandit, les fleurs prennent de la place."
     },
     {
       day: 16,
-      kind: "riddle",
-      title: "Deuxième devinette",
-      text: "Plus on en donne, plus il grandit. Qu'est-ce que c'est ?",
-      answer: "L'amour. Celui-là, on le garde."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 15 },
+      title: "Roses et pivoines",
+      intro: "Roses serrées contre les pivoines. Le bouquet commence à peser, dans le bon sens."
     },
     {
       day: 17,
       kind: "app",
-      appId: "journal",
-      title: "Ton journal",
-      intro: "Un carnet rien qu'à toi. Écris ce que tu veux, il s'en souviendra."
+      appId: "bouquet",
+      args: { index: 16 },
+      title: "Lavande des champs",
+      intro: "Lavande, bleuets et un peu de vent. Un bouquet qui sent l'été entier."
     },
     {
       day: 18,
       kind: "app",
-      appId: "music",
-      title: "Troisième playlist",
-      intro: "La dernière playlist du calendrier. Pour les soirs où on a envie de rester un peu."
+      appId: "bouquet",
+      args: { index: 17 },
+      title: "Tournesols et cœur",
+      intro: "Une rose rouge au centre des tournesols. Le cœur du bouquet bat plus fort."
     },
     {
       day: 19,
-      kind: "note",
-      title: "Ce soir",
-      text: "Ce soir, ferme les yeux deux secondes. Voilà : c'était moi qui pensais à toi."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 18 },
+      title: "Pivoines et lys",
+      intro: "Pivoines ouvertes, lys droits. Le vase est presque plein."
     },
     {
       day: 20,
       kind: "app",
-      appId: "letter",
-      title: "La lettre",
-      intro: "Quelque chose que je voulais te dire, et que je préfère écrire."
+      appId: "bouquet",
+      args: { index: 19 },
+      title: "Très grand bouquet",
+      intro: "Vingt fleurs, quatre familles, un seul vase. On approche du plus beau."
     },
     {
       day: 21,
-      kind: "souvenir",
-      title: "Un jour",
-      text: "Un jour, on regardera cette période en se disant qu'on a bien fait de s'aimer.",
-      glyph: "♥"
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 20 },
+      title: "Bouquet de roses",
+      intro: "Vingt et une roses. Autant de raisons de rester."
     },
     {
       day: 22,
-      kind: "note",
-      title: "Demain",
-      text: "Demain, la dernière case. Mais ce n'est pas la fin de quelque chose : c'est le début du reste."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 21 },
+      title: "Bouquet arc-en-ciel",
+      intro: "Cinq familles, cinq couleurs. Le vase déborde de joie."
     },
     {
       day: 23,
       kind: "app",
-      appId: "secret",
-      title: "un_secret.txt",
-      intro: "Un petit fichier qui n'apparaît que si on cherche bien. Tu l'as trouvé."
+      appId: "bouquet",
+      args: { index: 22 },
+      title: "Bouquet des champs",
+      intro: "Cueilli dans un champ imaginaire. Les tiges plient sous le vent, puis reviennent."
     },
     {
       day: 24,
-      kind: "desktop",
-      title: "Le Bureau de Cécile",
-      intro: "Tu as ouvert tout le calendrier. Maintenant, le bureau est à toi : les six bouquets, la lettre, la musique, le journal, les jeux.",
-      text: "Je t'aime fort, Cécile. Aujourd'hui et tous les autres jours."
+      kind: "app",
+      appId: "bouquet",
+      args: { index: 23 },
+      title: "Bouquet final",
+      intro: "La dernière case. Regarde bien le bouquet tourner : au milieu de sa rotation, il se transforme. Joyeux Noël, Cécile.",
+      text: "Je t'aime fort, aujourd'hui et tous les autres jours."
     }
   ]
 };

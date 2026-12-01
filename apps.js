@@ -86,7 +86,7 @@
         document.addEventListener("cecile:secret", onSecret);
 
         body.querySelector('[data-tool="refresh"]').addEventListener("click", () => {
-          api.toast("6 bouquets + 1 secret ♥");
+          api.toast("24 bouquets + 1 secret ♥");
         });
 
         return function () { document.removeEventListener("cecile:secret", onSecret); };
@@ -341,7 +341,7 @@
           '<div class="letter-paper">' +
           "<h2>Ma chère Cécile,</h2>" +
           "<p>Si tu as trouvé ce petit bureau, c'est que tu as eu la curiosité d'ouvrir chaque chose. Je l'ai fait pour toi, pendant les soirs où je pensais à toi.</p>" +
-          "<p>Il y a six bouquets, six façons de te dire la même chose : que je t'aime fort. Certains sont brillants, d'autres un peu désordonnés — comme nos journées.</p>" +
+          "<p>Il y a vingt-quatre bouquets, vingt-quatre façons de te dire la même chose : que je t'aime fort. Certains sont simples, d'autres débordent — comme nos journées.</p>" +
           '<button class="win-button" data-act="more">Révéler la suite ♥</button>' +
           '<div class="letter-hidden" hidden>' +
           "<p>Merci pour les rires, les discussions qui finissent tard, et les petits riens qui deviennent de grands souvenirs. Je garde tout ça précieusement.</p>" +
@@ -399,7 +399,7 @@
         body.innerHTML =
           '<div class="letter-paper"><h2>Tu as trouvé ♥</h2>' +
           "<p>Dans le désordre des jours, j'ai voulu te laisser quelque chose de simple : un bureau, des fleurs, et ce mot.</p>" +
-          "<p>Si un jour tu doutes, reviens ouvrir les six bouquets. Ils te diront tous la même chose.</p>" +
+          "<p>Si un jour tu doutes, reviens ouvrir les vingt-quatre bouquets. Ils te diront tous la même chose.</p>" +
           '<div class="letter-sign">Je t\'aime fort, Cécile.</div></div>';
       }
     }

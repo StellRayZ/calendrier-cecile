@@ -45,7 +45,7 @@
     return { kind, pal, center, pet, r };
   }
 
-  const BOUQUETS = [
+  const BASE_BOUQUETS = [
     {
       id: "lys-blancs",
       name: "Lys blancs & lisianthus",
@@ -184,6 +184,85 @@
     }
   ];
 
+  function spec(kind, pal, center, pet, r) { return f(kind, pal, center, pet, r); }
+  const LILYF = function (pal) { return spec("lily", pal, GOLD_CENTER, 6, 0.15); };
+  const ROSEF = function (pal) { return spec("rose", pal, DARK_CENTER, 6, 0.14); };
+  const DAISYF = function (pal) { return spec("daisy", pal, GOLD_CENTER, 10, 0.10); };
+  const TULIPF = function (pal) { return spec("tulip", pal, null, 0, 0.12); };
+  const SUNF = function (pal) { return spec("sunflower", pal, DARK_CENTER, 18, 0.18); };
+  const PEONYF = function (pal) { return spec("peony", pal, GOLD_CENTER, 9, 0.16); };
+
+  const COUNTS = [1, 1, 2, 2, 5, 6, 6, 7, 7, 10, 11, 11, 12, 12, 15, 16, 16, 17, 17, 20, 21, 22, 23, 26];
+  const SPREADS = [0.30, 0.30, 0.36, 0.36, 0.50, 0.52, 0.54, 0.56, 0.58, 0.64, 0.66, 0.68, 0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90, 0.94];
+  const BGS = [
+    "radial-gradient(circle at 50% 38%, #2d2036 0%, #0a0710 72%)",
+    "radial-gradient(circle at 50% 38%, #3a2138 0%, #0d0712 72%)",
+    "radial-gradient(circle at 50% 36%, #3e2542 0%, #100817 74%)",
+    "radial-gradient(circle at 50% 34%, #47284a 0%, #13091b 76%)",
+    "radial-gradient(circle at 50% 32%, #502b4d 0%, #170a1f 78%)",
+    "radial-gradient(circle at 50% 30%, #5c3153 0%, #1c0b25 80%)"
+  ];
+
+  const DEFS = [
+    { name: "Un lys blanc", icon: "◇", accent: "#e8dff5", flowers: [LILYF(WHITE)], scent: "lin propre et miel", botany: "Lys solitaire, famille des lis blancs. Pousse lentement, mais ne se dément jamais.", secret: "Tu es ma lumière." },
+    { name: "Une marguerite", icon: "✿", accent: "#fff1cf", flowers: [DAISYF(IVORY)], scent: "rosée du matin", botany: "Marguerite des prés. Son cœur d'or suit le soleil, même quand il se cache.", secret: "Ton sourire compte." },
+    { name: "Deux tulipes", icon: "❀", accent: "#ff9fc0", flowers: [TULIPF(PINK), TULIPF(RED)], scent: "printemps sucré", botany: "Tulipes jumelles. Elles se penchent l'une vers l'autre dès qu'il y a du vent.", secret: "On est deux." },
+    { name: "Une rose seule", icon: "❦", accent: "#ff7d9c", flowers: [ROSEF(RED)], scent: "rose ancienne", botany: "Rose rouge, seul spécimen. Les pétales se déplient un à un, sans se presser.", secret: "Je commence." },
+    { name: "Premier bouquet", icon: "✾", accent: "#f7d8e8", flowers: [LILYF(WHITE), DAISYF(IVORY), LILYF(BLUSH)], scent: "lin, miel et rosée", botany: "Premier palier : lys blancs, marguerites et lisianthus. Familles mêlées, cœur léger.", secret: "Ça grandit." },
+    { name: "Roses rouges", icon: "❦", accent: "#ff6f91", flowers: [ROSEF(RED), ROSEF(BURGUNDY)], scent: "rose et framboise", botany: "Deux roses écarlates. Leur parfum tient dans une phrase courte.", secret: "Je pense à toi." },
+    { name: "Tournesols", icon: "✺", accent: "#ffcf5a", flowers: [SUNF(YELLOW), DAISYF(ORANGE)], scent: "foin chaud et soleil", botany: "Tournesols, grandes tiges droites. Ils tournent la tête vers ce qui les fait vivre.", secret: "Tu es mon orientation." },
+    { name: "Pivoines", icon: "✿", accent: "#ffb7d5", flowers: [PEONYF(BLUSH), ROSEF(PINK)], scent: "pivoine poudrée", botany: "Pivoines encore fermées. Chaque pétale garde un secret de moins que le précédent.", secret: "Ouvre un pétale." },
+    { name: "Lavande et bleuets", icon: "✽", accent: "#b8a6ff", flowers: [DAISYF(LAVENDER), DAISYF(BLUE), TULIPF(PURPLE)], scent: "lavande et lin bleu", botany: "Lavande des collines et bleuets des champs. Famille des calmes.", secret: "Respire avec moi." },
+    { name: "Lisianthus", icon: "◇", accent: "#f9e2ff", flowers: [LILYF(WHITE), DAISYF(BLUSH)], scent: "fleurs de sucre", botany: "Lisianthus blancs. Leur corolle ressemble à du papier froissé qui aurait appris à voler.", secret: "Doux, mais tenace." },
+    { name: "Roses et pivoines", icon: "❀", accent: "#ff9ab4", flowers: [ROSEF(RED), PEONYF(PINK)], scent: "rose, pivoine, miel", botany: "Mélange de roses et de pivoines. Deux familles qui s'entendent trop bien.", secret: "Je t'aime un peu plus." },
+    { name: "Soleil d'automne", icon: "✺", accent: "#ffb347", flowers: [SUNF(YELLOW), SUNF(ORANGE), DAISYF(YELLOW)], scent: "foin, pomme et soleil", botany: "Tournesols tardifs. Leurs graines sont déjà pleines d'histoires.", secret: "Reste jusqu'au soir." },
+    { name: "Lys et lisianthus", icon: "✧", accent: "#efe4ff", flowers: [LILYF(WHITE), LILYF(BLUSH), DAISYF(IVORY)], scent: "nuit blanche et miel", botany: "Lys droits, lisianthus légers. Le bouquet tient debout sans rien dire.", secret: "Je t'attendais." },
+    { name: "Tulipes du printemps", icon: "❀", accent: "#ff8fa8", flowers: [TULIPF(RED), TULIPF(YELLOW), DAISYF(WHITE)], scent: "terre humide et sucre", botany: "Tulipes de saison. Elles pointent vers le haut, même sous la pluie.", secret: "Recommence avec moi." },
+    { name: "Grand bouquet blanc", icon: "✾", accent: "#f2eaff", flowers: [LILYF(WHITE), DAISYF(IVORY), PEONYF(WHITE)], scent: "linge propre et fleur de nuit", botany: "Grand palier blanc. Trois familles, une seule couleur, mille nuances.", secret: "Tout est calme." },
+    { name: "Roses et pivoines", icon: "❦", accent: "#ff7599", flowers: [ROSEF(RED), PEONYF(BLUSH), DAISYF(IVORY)], scent: "rose ancienne et poudre", botany: "Roses serrées contre les pivoines. Le vase commence à peser.", secret: "J'en ai trop à dire." },
+    { name: "Lavande des champs", icon: "✽", accent: "#a99cff", flowers: [DAISYF(LAVENDER), DAISYF(BLUE), DAISYF(PURPLE)], scent: "lavande séchée", botany: "Lavande, bleuets et chardons. Un bouquet qui sent l'été entier.", secret: "Reste encore un peu." },
+    { name: "Tournesols et cœur", icon: "✺", accent: "#ffc45e", flowers: [SUNF(YELLOW), DAISYF(ORANGE), ROSEF(RED)], scent: "soleil et framboise", botany: "Tournesols et une rose rouge au centre. Le cœur du bouquet bat plus fort.", secret: "Tu es au centre." },
+    { name: "Pivoines et lys", icon: "✿", accent: "#ffb0cf", flowers: [PEONYF(PINK), LILYF(WHITE), ROSEF(BLUSH)], scent: "pivoine, miel, lin", botany: "Pivoines ouvertes, lys droits. Le vase est presque plein.", secret: "Bientôt." },
+    { name: "Très grand bouquet", icon: "✾", accent: "#ff9ab8", flowers: [ROSEF(RED), PEONYF(BLUSH), LILYF(WHITE), DAISYF(IVORY)], scent: "toutes les fleurs à la fois", botany: "Palier final avant le dernier. Quatre familles, vingt tiges, un seul vase.", secret: "Presque au bout." },
+    { name: "Bouquet de roses", icon: "❦", accent: "#ff668c", flowers: [ROSEF(RED), ROSEF(BURGUNDY), ROSEF(PINK)], scent: "rose, rose, rose", botany: "Vingt et une roses. Autant de raisons de rester.", secret: "Encore et encore." },
+    { name: "Bouquet arc-en-ciel", icon: "✿", accent: "#ffd76a", flowers: [TULIPF(RED), DAISYF(ORANGE), SUNF(YELLOW), DAISYF(LAVENDER), ROSEF(PINK)], scent: "bonbons et fleurs", botany: "Cinq familles, cinq couleurs. Le vase déborde de joie.", secret: "Toutes les couleurs de toi." },
+    { name: "Bouquet des champs", icon: "✽", accent: "#b9c8ff", flowers: [DAISYF(BLUE), DAISYF(LAVENDER), TULIPF(PURPLE), SUNF(YELLOW)], scent: "vent, foin et bleuet", botany: "Cueilli dans un champ imaginaire. Les tiges plient, puis reviennent.", secret: "On se balade ?" },
+    { name: "Bouquet final", icon: "✺", accent: "#ffb3c9", flowers: [LILYF(WHITE), ROSEF(RED), PEONYF(BLUSH), SUNF(YELLOW), DAISYF(IVORY)], scent: "le parfum de tous les jours", botany: "Bouquet qui se transforme à mi-rotation : jour puis éternité. Une dernière abeille, un dernier papillon.", secret: "Je t'aime. Encore. Toujours." }
+  ];
+
+  const BOUQUETS = DEFS.map(function (def, i) {
+    const day = i + 1;
+    const tier = day <= 4 ? 1 : day <= 9 ? 2 : day <= 14 ? 3 : day <= 19 ? 4 : day <= 23 ? 5 : 6;
+    return {
+      id: "bouquet-" + String(day).padStart(2, "0"),
+      day: day,
+      tier: tier,
+      name: def.name,
+      icon: def.icon,
+      accent: def.accent,
+      story: def.secret,
+      scent: def.scent,
+      botany: def.botany,
+      secret: def.secret,
+      bg: BGS[tier - 1],
+      seed: 21 + i * 137,
+      count: COUNTS[i],
+      spread: SPREADS[i],
+      top: 88 + (tier - 1) * 2,
+      drop: 40 + tier * 5,
+      folds: 3 + tier,
+      greens: tier > 3 ? GREENS : SAGE,
+      paper: tier >= 3 ? PAPER : IVORY,
+      ribbon: tier % 2 ? SILVER_RIBBON : GOLD_RIBBON,
+      hearts: [168, 205, 211, 218, 225, 231],
+      flowers: def.flowers,
+      altFlowers: day === 24 ? [SUNF(YELLOW), LILYF(WHITE), ROSEF(RED), PEONYF(PINK), DAISYF(IVORY)] : null,
+      pot: { r: 0.16 + tier * 0.035, h: 0.10 + tier * 0.018, pal: tier >= 3 ? PAPER : KRAFT },
+      transform: day === 24,
+      file: "bouquet-" + String(day).padStart(2, "0") + ".htm"
+    };
+  });
+
   const ANSI16 = [
     "#000000", "#aa0000", "#00aa00", "#aa5500",
     "#0000aa", "#aa00aa", "#00aaaa", "#eeeeee",
@@ -317,7 +396,7 @@
       }
       const spec = bouquet.flowers[idx % bouquet.flowers.length];
       const R = spec.r * rnd.uniform(0.92, 1.08);
-      flowers.push([pos, spec.kind, spec.pal, spec.center, spec.pet, R, rnd.uniform(0, 6.28)]);
+      flowers.push([pos, spec.kind, spec.pal, spec.center, spec.pet, R, rnd.uniform(0, 6.28), idx]);
     }
 
     for (let i = 0; i < 8; i++) {
@@ -428,6 +507,26 @@
         rnd.uniform(0, 6.28), rnd.uniform(1.5, 4.0)
       ]);
     }
+    const pot = bouquet.pot || { r: 0.24, h: 0.14, pal: PAPER };
+    const py0 = -0.12;
+    const py1 = py0 - pot.h;
+    for (let k = 0; k < 24; k++) {
+      const u = k / 23;
+      const r = pot.r * (0.72 + 0.28 * u);
+      const y = py0 + (py1 - py0) * u;
+      const n = Math.max(10, Math.trunc(120 * r));
+      for (let j = 0; j < n; j++) {
+        const ph = (j + rnd.random()) / n * 2 * Math.PI;
+        const c = Math.cos(ph), s = Math.sin(ph);
+        pts.push([r * c, y, r * s, c, 0.15, s, pot.pal, -0.05, false, null]);
+      }
+    }
+    const rim = Math.max(40, Math.trunc(200 * pot.r));
+    for (let j = 0; j < rim; j++) {
+      const ph = j / rim * 2 * Math.PI;
+      pts.push([pot.r * Math.cos(ph), py0, pot.r * Math.sin(ph), 0, 1, 0, pot.pal, 0.14, false, null]);
+    }
+
     return [pts, flowers, babies, sparkles, bouquet];
   }
 
@@ -448,7 +547,14 @@
     }
   }
 
-  function render(scene, t, cols, rows, hearts, message) {
+  function render(scene, t, cols, rows, hearts, message, state) {
+    const opt = state || {};
+    const grow = typeof opt.grow === "number" ? opt.grow : 1;
+    const wind = opt.wind === false ? 0 : 0.03;
+    const wither = !!opt.wither;
+    const secret = !!opt.secret;
+    const glow = !!opt.glow;
+    const mood = opt.mood || null;
     const data = scene;
     const pts = data[0], flowers = data[1], babies = data[2], sparkles = data[3], bouquet = data[4];
     const chars = Array.from({ length: rows }, () => Array(cols).fill(" "));
@@ -465,8 +571,9 @@
     const ct = Math.cos(TILT), st = Math.sin(TILT);
 
     function project(x, y, z) {
-      const xr = x * ca - z * sa;
-      const zr = x * sa + z * ca;
+      const wx = x + wind * Math.sin(t * 0.9 + y * 2.6) * Math.max(0, y + 0.35);
+      const xr = wx * ca - z * sa;
+      const zr = wx * sa + z * ca;
       const yp = y - PIVOT_Y;
       const yt = yp * ct - zr * st;
       const zt = yp * st + zr * ct;
@@ -475,8 +582,9 @@
     }
 
     function projectF(x, y, z) {
-      const xr = x * ca - z * sa;
-      const zr = x * sa + z * ca;
+      const wx = x + wind * Math.sin(t * 0.9 + y * 2.6) * Math.max(0, y + 0.35);
+      const xr = wx * ca - z * sa;
+      const zr = wx * sa + z * ca;
       const yp = y - PIVOT_Y;
       const yt = yp * ct - zr * st;
       const zt = yp * st + zr * ct;
@@ -513,11 +621,14 @@
 
     for (const fl of flowers) {
       const x = fl[0][0], y = fl[0][1], z = fl[0][2];
-      const kind = fl[1], pal = fl[2], center = fl[3], nPet = fl[4], R = fl[5], seed = fl[6];
+      const kind = fl[1], basePal = fl[2], center = fl[3], nPet = fl[4], baseR = fl[5], seed = fl[6], idx = fl[7] || 0;
+      const pal = mood ? (mood[fl[1]] || basePal) : basePal;
+      const bloom = Math.max(0.18, Math.min(1, grow * 2.2 - idx * 0.04));
+      const R = baseR * (0.3 + 0.7 * bloom) * (wither ? 0.86 : 1);
       const pf = projectF(x, y, z);
       const fx = pf[0], fy = pf[1], zt = pf[2], f = pf[3];
       const rx = R * f * sxScale, ry = R * f * scale;
-      const dim = -0.4 * (1 - Math.min(1.0, Math.max(0.0, (zt + 0.6) / 1.2)));
+      const dim = -0.4 * (1 - Math.min(1.0, Math.max(0.0, (zt + 0.6) / 1.2))) - (wither ? 0.3 : 0) + (glow ? 0.12 : 0);
       const rot = seed + ang * 0.7;
       for (let row = Math.trunc(fy - ry) - 1; row <= Math.trunc(fy + ry) + 1; row++) {
         const dy = (row + 0.5 - fy) / ry;
@@ -527,7 +638,7 @@
           if (kind === "tulip") {
             const v = (1 - dy) / 2;
             if (v < 0 || v > 1) continue;
-            const hw = 0.62 * Math.sin(Math.PI * 0.5 * Math.min(1.0, v * 1.5 + 0.05));
+            const hw = 0.62 * bloom * Math.sin(Math.PI * 0.5 * Math.min(1.0, v * 1.5 + 0.05));
             if (hw <= 0 || Math.abs(dx) > hw) continue;
             const xn = dx / hw;
             if (v > 0.72 + 0.28 * Math.cos(1.5 * Math.PI * xn) ** 2) continue;
@@ -550,13 +661,13 @@
               continue;
             }
             const reach = 0.32 + 0.68 * Math.abs(Math.cos(nPet * (ph + rot) / 2)) ** 0.7;
-            if (s > reach) continue;
+            if (s > reach * bloom) continue;
             const edge = s > reach - 0.14 ? -0.22 : 0.0;
             b = 0.62 - 0.22 * dx - 0.28 * dy + 0.12 * s + edge + dim;
             ch = shade(PETAL_SHADE, b);
           } else if (kind === "rose") {
             const reach = 0.72 + 0.28 * Math.abs(Math.cos(nPet * ph / 2 + rot * 0.5 + s * 5));
-            if (s > reach) continue;
+            if (s > reach * bloom) continue;
             if (s < 0.14) {
               b = 0.48 - 0.3 * dx + dim;
               plot(col, row, zt + 0.07, "@", pick(center, b));
@@ -573,12 +684,12 @@
               continue;
             }
             const reach = 0.52 + 0.48 * Math.abs(Math.cos(nPet * (ph + rot) / 2));
-            if (s > reach) continue;
+            if (s > reach * bloom) continue;
             b = 0.68 - 0.2 * dy + 0.1 * s - (s > reach - 0.12 ? 0.2 : 0) + dim;
             ch = shade(PETAL_SHADE, b);
           } else if (kind === "lily") {
             const reach = 0.28 + 0.72 * Math.abs(Math.cos(nPet * (ph + rot) / 2)) ** 0.5;
-            if (s > reach) continue;
+            if (s > reach * bloom) continue;
             if (s < 0.13) {
               b = 0.7 + 0.1 * Math.sin(ph * 12) + dim;
               plot(col, row, zt + 0.08, "*", pick(center, b));
@@ -589,7 +700,7 @@
           } else {
             const ruffle = 0.5 + 0.5 * Math.sin(nPet * ph + rot * 1.7 + s * 9);
             const reach = 0.72 + 0.28 * ruffle;
-            if (s > reach) continue;
+            if (s > reach * bloom) continue;
             if (s < 0.18) {
               b = 0.5 - 0.2 * dy + dim;
               plot(col, row, zt + 0.07, "@", pick(center, b));
@@ -614,6 +725,27 @@
       if (tw > 0.85) plot(p[0], p[1], p[2], "*", 231);
       else if (tw > 0.4) plot(p[0], p[1], p[2], "+", 225);
       else if (tw > 0.0) plot(p[0], p[1], p[2], "·", 218);
+    }
+
+    if (opt.creatures !== false) {
+      const bee = project(0.36 * Math.sin(t * 0.85), 0.44 + 0.07 * Math.sin(t * 2.1), 0.22);
+      plot(bee[0], bee[1], bee[2] + 0.18, Math.sin(t * 14) > 0 ? "o" : "°", 226);
+      plot(bee[0] - 1, bee[1], bee[2] + 0.17, ".", 220);
+      plot(bee[0] + 1, bee[1], bee[2] + 0.17, "'", 220);
+      const fly = project(0.3 * Math.cos(t * 0.55), 0.6 + 0.05 * Math.sin(t * 1.3), -0.1);
+      const wings = Math.sin(t * 6) > 0 ? "><" : ")(";
+      plot(fly[0] - 1, fly[1], fly[2] + 0.18, wings[0], 225);
+      plot(fly[0], fly[1], fly[2] + 0.18, wings[1], 225);
+    }
+    for (const fl of flowers) {
+      const dew = project(fl[0][0] - 0.03, fl[0][1] - fl[5] * 0.85, fl[0][2] + 0.02);
+      if (Math.sin(t * 2.2 + fl[6]) > 0.35) plot(dew[0], dew[1], dew[2] + 0.2, "°", 255);
+    }
+    if (secret) {
+      const word = "JE T'AIME";
+      const r = Math.trunc(cy - 0.05 * scale);
+      const startCol = Math.trunc(cx - word.length);
+      for (let i = 0; i < word.length; i++) plot(startCol + i * 2, r, 1e8, word[i], 226);
     }
 
     const text = message || DEFAULT_MESSAGE;
@@ -664,7 +796,22 @@
       ".bouquet-host .bouquet-bar button{height:22px;min-width:26px;padding:0 7px;border:1px solid #6b5b82;background:#211a33;color:#e8dff5;font:inherit;cursor:pointer}" +
       ".bouquet-host .bouquet-bar button:hover{background:#3a2b55}" +
       ".bouquet-host .bouquet-note{flex:1;min-width:0;padding:0 6px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.75}" +
-      ".bouquet-host.is-paused .bouquet-stage{filter:saturate(.7)}";
+      ".bouquet-host [hidden]{display:none!important}" +
+      ".bouquet-host .bouquet-tools{position:absolute;left:8px;right:8px;bottom:40px;display:flex;flex-wrap:wrap;gap:5px;padding:8px;border-radius:12px;background:rgba(18,10,30,.94);border:1px solid rgba(255,255,255,.16);z-index:3}" +
+      ".bouquet-host .bouquet-tools button{height:24px;padding:0 8px;border:1px solid #6b5b82;border-radius:10px;background:#2a1f40;color:#f4eaff;font:inherit;cursor:pointer}" +
+      ".bouquet-host .bouquet-tools button:hover{background:#44305f}" +
+      ".bouquet-host .bouquet-panel{position:absolute;left:8px;right:8px;top:26px;bottom:44px;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(250,246,255,.96);color:#3a2c4c;font:12px/1.55 Georgia,serif;z-index:4}" +
+      ".bouquet-host .bouquet-panel h3{margin:0 0 8px;font-size:15px;color:#8d3b63}" +
+      ".bouquet-host .bouquet-panel p{margin:6px 0}" +
+      ".bouquet-host .bouquet-panel button{margin:4px 4px 0 0;padding:5px 9px;border:1px solid #c39ab0;border-radius:10px;background:#fff;color:#7d3459;font:inherit;cursor:pointer}" +
+      ".bouquet-host .bouquet-panel button.on{background:#f7d8e8}" +
+      ".bouquet-host .bouquet-postcard{border:8px solid #fff;border-radius:4px;background:linear-gradient(135deg,#fff6fa,#f3e8ff);padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}" +
+      ".bouquet-host .bouquet-stamp{float:right;width:48px;height:56px;display:grid;place-items:center;border:1px dashed #b06f96;color:#b06f96;font-size:22px}" +
+      ".bouquet-confetti{position:absolute;top:-14px;left:var(--x);font-size:16px;color:var(--c);pointer-events:none;z-index:5;animation:bouquet-fall 2.2s linear forwards}" +
+      "@keyframes bouquet-fall{to{transform:translateY(320px) rotate(24deg);opacity:0}}" +
+      ".bouquet-host.is-paused .bouquet-stage{filter:saturate(.7)}" +
+      ".bouquet-host.is-withered .bouquet-screen{filter:sepia(.45) saturate(.65)}" +
+      "body[data-theme='night'] .bouquet-host .bouquet-screen{filter:drop-shadow(0 0 4px rgba(255,190,220,.4))}";
     document.head.appendChild(css);
   }
 
@@ -676,6 +823,22 @@
     let index = Math.max(0, Math.min(BOUQUETS.length - 1, Number(opts.index) || 0));
     const message = opts.message || DEFAULT_MESSAGE;
     const showControls = opts.showControls !== false;
+    const state = {
+      grow: 0,
+      wither: false,
+      secret: false,
+      glow: document.body && document.body.dataset && document.body.dataset.theme === "night",
+      mood: null,
+      creatures: opts.creatures !== false
+    };
+    const moods = [
+      { name: "Rose", bg: null, pal: null },
+      { name: "Or", bg: "radial-gradient(circle at 50% 32%, #4b3320 0%, #120b06 80%)", pal: { lily: IVORY, daisy: YELLOW, rose: LAVENDER, tulip: PAPER, sunflower: YELLOW, peony: ORANGE } },
+      { name: "Violet", bg: "radial-gradient(circle at 50% 32%, #38234c 0%, #10081a 80%)", pal: { lily: LAVENDER, daisy: BLUSH, rose: PURPLE, tulip: LAVENDER, sunflower: LAVENDER, peony: PINK } },
+      { name: "Nuit", bg: "radial-gradient(circle at 50% 32%, #14243d 0%, #050914 80%)", pal: { lily: IVORY, daisy: BLUE, rose: LAVENDER, tulip: BLUE, sunflower: LAVENDER, peony: BLUSH } }
+    ];
+    let moodIndex = 0;
+    let growStart = performance.now();
 
     host.classList.add("bouquet-host");
     host.innerHTML =
@@ -683,7 +846,16 @@
       '<pre class="bouquet-probe">' + Array(10).fill("MMMMMMMMMM").join("\n") + "</pre>" +
       '<div class="bouquet-head"><span class="bouquet-name"></span><span class="bouquet-count"></span></div>' +
       (showControls
-        ? '<div class="bouquet-bar"><span class="bouquet-nav"><button data-act="prev" title="Précédent">‹</button><button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note">' + escapeChar(message) + '</span><span class="bouquet-nav"><button data-act="next" title="Suivant">›</button></span></div>'
+        ? '<div class="bouquet-bar"><span class="bouquet-nav"><button data-act="prev" title="Précédent">‹</button><button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note">' + escapeChar(message) + '</span><span class="bouquet-nav"><button data-act="tools" title="Plus">✿</button><button data-act="next" title="Suivant">›</button></span></div>' +
+          '<div class="bouquet-tools" hidden>' +
+          '<button data-act="fiche">Fiche botanique</button>' +
+          '<button data-act="offer">Offrir ce bouquet</button>' +
+          '<button data-act="custom">Composer</button>' +
+          '<button data-act="wither">Faner / Raviver</button>' +
+          '<button data-act="secret">Voir le mot</button>' +
+          '<button data-act="mood">Ambiance</button>' +
+          '<button data-act="card">Carte postale</button>' +
+          '</div><div class="bouquet-panel" hidden></div>'
         : "");
 
     const screen = host.querySelector(".bouquet-screen");
@@ -691,8 +863,13 @@
     const label = host.querySelector(".bouquet-name");
     const count = host.querySelector(".bouquet-count");
     const bar = host.querySelector(".bouquet-bar");
+    const tools = host.querySelector(".bouquet-tools");
+    const panel = host.querySelector(".bouquet-panel");
+    const note = host.querySelector(".bouquet-note");
 
-    let scene = buildScene(BOUQUETS[index]);
+    let current = BOUQUETS[index];
+    let scene = buildScene(current);
+    let altScene = current.transform ? buildScene(Object.assign({}, current, { flowers: current.altFlowers, name: "Bouquet final — éternel" })) : null;
     const hearts = [];
     let cols = 80, rows = 24;
     let animTime = 0;
@@ -701,6 +878,7 @@
     let acc = 0;
     let needRedraw = true;
     let raf = 0;
+    let usingAlt = false;
 
     function measure() {
       const rect = probe.getBoundingClientRect();
@@ -712,13 +890,40 @@
       needRedraw = true;
     }
 
+    function closePanel() {
+      if (panel) {
+        panel.hidden = true;
+        panel.innerHTML = "";
+      }
+      if (tools) tools.hidden = true;
+    }
+
+    function openPanel(html) {
+      if (!panel) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      if (tools) tools.hidden = true;
+      needRedraw = true;
+    }
+
+    function setNote(text) {
+      if (note) note.textContent = text;
+    }
+
     function select(i) {
       index = mod(i, BOUQUETS.length);
-      scene = buildScene(BOUQUETS[index]);
+      current = BOUQUETS[index];
+      scene = buildScene(current);
+      altScene = current.transform ? buildScene(Object.assign({}, current, { flowers: current.altFlowers, name: "Bouquet final — éternel" })) : null;
+      usingAlt = false;
       hearts.length = 0;
-      host.style.background = BOUQUETS[index].bg;
-      label.textContent = BOUQUETS[index].icon + "  " + BOUQUETS[index].name;
-      count.textContent = (index + 1) + " / " + BOUQUETS.length;
+      state.grow = 0;
+      growStart = performance.now();
+      host.style.background = current.bg;
+      label.textContent = current.icon + "  " + current.name;
+      count.textContent = "Jour " + current.day + " / 24";
+      setNote(current.scent ? "Parfum : " + current.scent : message);
+      closePanel();
       needRedraw = true;
     }
 
@@ -730,17 +935,108 @@
       if (btn) btn.textContent = paused ? "▶" : "❚❚";
     }
 
+    function confetti() {
+      const glyphs = ["♥", "✿", "❦", "*"];
+      const colors = ["#ff7d9c", "#ffd166", "#c6a4ff", "#ffffff"];
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement("span");
+        s.className = "bouquet-confetti";
+        s.textContent = glyphs[i % glyphs.length];
+        s.style.setProperty("--x", (6 + Math.random() * 88) + "%");
+        s.style.setProperty("--c", colors[i % colors.length]);
+        s.style.animationDelay = (Math.random() * 0.6) + "s";
+        host.appendChild(s);
+        setTimeout(function () { s.remove(); }, 3000);
+      }
+    }
+
+    function openFiche() {
+      openPanel(
+        "<h3>" + current.icon + " " + current.name + "</h3>" +
+        "<p><strong>Jour " + current.day + " · palier " + current.tier + "</strong></p>" +
+        "<p>" + current.botany + "</p>" +
+        "<p><strong>Parfum :</strong> " + current.scent + "</p>" +
+        "<p><strong>Message caché :</strong> " + current.secret + "</p>" +
+        '<button data-close="1">Fermer</button>'
+      );
+    }
+
+    function openCard() {
+      openPanel(
+        '<div class="bouquet-postcard">' +
+        '<div class="bouquet-stamp">♥</div>' +
+        "<h3>Jour " + current.day + " — " + current.name + "</h3>" +
+        "<p><em>" + current.botany + "</em></p>" +
+        "<p><strong>Parfum :</strong> " + current.scent + "</p>" +
+        "<p>" + current.secret + "</p>" +
+        "<p style='text-align:right'>Pour Cécile, avec tout mon cœur.</p>" +
+        "</div>" +
+        '<button data-close="1">Fermer</button>'
+      );
+    }
+
+    function openCustom() {
+      const kinds = [["lily", "Lys"], ["rose", "Rose"], ["daisy", "Marguerite"], ["tulip", "Tulipe"], ["sunflower", "Tournesol"], ["peony", "Pivoine"]];
+      let html = "<h3>Composer le bouquet</h3><p>Choisis la fleur qui dominera ce bouquet.</p>";
+      for (const k of kinds) html += '<button data-kind="' + k[0] + '">' + k[1] + "</button>";
+      html += '<p><button data-close="1">Fermer</button></p>';
+      openPanel(html);
+    }
+
+    function applyCustom(kind) {
+      const pals = {
+        lily: [WHITE, BLUSH, IVORY],
+        rose: [RED, PINK, BURGUNDY],
+        daisy: [IVORY, BLUE, LAVENDER],
+        tulip: [PINK, RED, YELLOW],
+        sunflower: [YELLOW, ORANGE],
+        peony: [PINK, BLUSH, WHITE]
+      };
+      const pal = pals[kind] || [BLUSH];
+      const center = kind === "tulip" ? null : (kind === "sunflower" ? DARK_CENTER : GOLD_CENTER);
+      const pet = kind === "sunflower" ? 18 : kind === "daisy" ? 10 : 6;
+      const r = kind === "sunflower" ? 0.18 : kind === "daisy" ? 0.10 : 0.15;
+      const flowers = [];
+      for (let i = 0; i < 8; i++) flowers.push(spec(kind, pal[i % pal.length], center, pet, r));
+      current = Object.assign({}, current, { flowers: flowers, tier: Math.max(current.tier, 3) });
+      scene = buildScene(current);
+      state.grow = 0;
+      growStart = performance.now();
+      setNote("Bouquet recomposé ♥");
+      closePanel();
+      needRedraw = true;
+    }
+
+    function cycleMood() {
+      moodIndex = (moodIndex + 1) % moods.length;
+      const mood = moods[moodIndex];
+      state.mood = mood.pal;
+      host.style.background = mood.bg || current.bg;
+      setNote("Ambiance : " + mood.name);
+      needRedraw = true;
+    }
+
     function tick(now) {
       let dt = (now - last) / 1000;
       last = now;
       if (dt > 0.1) dt = 0.1;
       if (!paused) {
         animTime += dt;
-        updateHearts(hearts, BOUQUETS[index].hearts, dt);
+        state.grow = Math.min(1, (now - growStart) / 2400);
+        updateHearts(hearts, current.hearts, dt);
+        if (current.transform && altScene) {
+          const nextAlt = Math.cos(animTime * SPIN_SPEED) < 0;
+          if (nextAlt !== usingAlt) {
+            usingAlt = nextAlt;
+            setNote(usingAlt ? "Le bouquet se transforme…" : (current.scent ? "Parfum : " + current.scent : message));
+            needRedraw = true;
+          }
+        }
         acc += dt;
       }
       if (needRedraw || acc >= 1 / FPS) {
-        screen.innerHTML = render(scene, animTime, cols, rows, hearts, message);
+        const active = usingAlt && altScene ? altScene : scene;
+        screen.innerHTML = render(active, animTime, cols, rows, hearts, message, state);
         needRedraw = false;
         acc = 0;
       }
@@ -748,12 +1044,40 @@
     }
 
     if (bar) {
-      bar.addEventListener("click", (e) => {
-        const btn = e.target.closest("button");
+      host.addEventListener("click", (e) => {
+        const close = e.target.closest("[data-close]");
+        if (close) {
+          closePanel();
+          return;
+        }
+        const kind = e.target.closest("[data-kind]");
+        if (kind) {
+          applyCustom(kind.dataset.kind);
+          return;
+        }
+        const btn = e.target.closest("button[data-act]");
         if (!btn) return;
-        if (btn.dataset.act === "prev") select(index - 1);
-        else if (btn.dataset.act === "next") select(index + 1);
-        else if (btn.dataset.act === "pause") togglePause();
+        const act = btn.dataset.act;
+        if (act === "prev") select(index - 1);
+        else if (act === "next") select(index + 1);
+        else if (act === "pause") togglePause();
+        else if (act === "tools") tools.hidden = !tools.hidden;
+        else if (act === "fiche") openFiche();
+        else if (act === "card") openCard();
+        else if (act === "custom") openCustom();
+        else if (act === "offer") {
+          confetti();
+          setNote("Offert à Cécile ♥");
+        } else if (act === "wither") {
+          state.wither = !state.wither;
+          host.classList.toggle("is-withered", state.wither);
+          setNote(state.wither ? "Le bouquet se fane… clique encore pour le raviver." : "Le bouquet reprend vie ♥");
+          needRedraw = true;
+        } else if (act === "secret") {
+          state.secret = !state.secret;
+          setNote(state.secret ? "Un mot se cache dans les pétales…" : (current.scent ? "Parfum : " + current.scent : message));
+          needRedraw = true;
+        } else if (act === "mood") cycleMood();
       });
     }
 

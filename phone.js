@@ -43,8 +43,8 @@
   const appTitle = document.getElementById("phone-app-title");
   const phoneTime = document.getElementById("phone-time");
 
-  let selectedMonth = TARGET_MONTH;
-  let selectedDay = TARGET_DAY;
+  let selectedMonth = 0;
+  let selectedDay = 1;
   let joined = false;
   let cleanup = null;
   let toastTimer = 0;
@@ -84,7 +84,7 @@
       chip.setAttribute("aria-label", name);
       chip.addEventListener("click", function () {
         selectedMonth = index;
-        selectedDay = index === TARGET_MONTH ? TARGET_DAY : 1;
+        selectedDay = 1;
         errorEl.hidden = true;
         buildMonths();
         buildDays();
@@ -99,9 +99,7 @@
     for (let day = 1; day <= total; day++) {
       const cell = document.createElement("button");
       cell.type = "button";
-      cell.className = "day-cell" +
-        (selectedMonth === TARGET_MONTH && day === TARGET_DAY ? " special" : "") +
-        (day === selectedDay ? " selected" : "");
+      cell.className = "day-cell" + (day === selectedDay ? " selected" : "");
       cell.textContent = String(day);
       cell.setAttribute("aria-label", day + " " + MONTHS[selectedMonth]);
       cell.addEventListener("click", function () {
@@ -190,8 +188,8 @@
           closeApp();
           joined = false;
           saveJoined(false);
-          selectedMonth = TARGET_MONTH;
-          selectedDay = TARGET_DAY;
+          selectedMonth = 0;
+          selectedDay = 1;
           errorEl.hidden = true;
           buildMonths();
           buildDays();
@@ -260,18 +258,23 @@
       gridEl.appendChild(button);
     });
 
+  }
+
+  function buildMiniBouquets() {
+    const strip = document.getElementById("mini-bouquets");
+    if (!strip) return;
     const bouquets = (global.BouquetEngine && global.BouquetEngine.BOUQUETS) || [];
+    strip.innerHTML = "";
     bouquets.forEach(function (bouquet, index) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "phone-tile";
-      button.innerHTML =
-        '<span class="tile-icon" style="color:' + bouquet.accent +
-        ';background:linear-gradient(145deg,' + bouquet.accent + '44,#2b1b40)">' +
-        bouquet.icon + "</span>" +
-        '<span class="tile-label">' + bouquet.name + "</span>";
+      button.className = "mini-bouquet";
+      button.style.setProperty("--accent", bouquet.accent);
+      button.title = "Jour " + bouquet.day + " · " + bouquet.name;
+      button.setAttribute("aria-label", "Jour " + bouquet.day + " : " + bouquet.name);
+      button.innerHTML = '<span>' + bouquet.icon + "</span><small>" + bouquet.day + "</small>";
       button.addEventListener("click", function () { openApp("bouquet", { index: index }); });
-      gridEl.appendChild(button);
+      strip.appendChild(button);
     });
   }
 
@@ -303,6 +306,7 @@
   buildMonths();
   buildDays();
   buildTiles();
+  buildMiniBouquets();
   buildDock();
   updateTime();
   setInterval(updateTime, 20000);

@@ -330,7 +330,7 @@
     if (options.info) {
       setGiftHeader("Le calendrier", def.title, def.intro);
     } else {
-      setGiftHeader(formatGiftDay(def), def.title, def.intro);
+      setGiftHeader(formatGiftDay(def), def.title, def.kind === "app" ? "" : def.intro);
       markOpened(Number(def.day));
     }
 

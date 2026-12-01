@@ -949,6 +949,7 @@
     let index = Math.max(0, Math.min(BOUQUETS.length - 1, Number(opts.index) || 0));
     const message = opts.message || DEFAULT_MESSAGE;
     const showControls = opts.showControls !== false;
+    const showNav = opts.showNav !== false && !global.ADVENT_ONLY_DAY_1;
     const state = {
       grow: 0.45,
       wither: false,
@@ -974,7 +975,7 @@
       '<div class="bouquet-message-card" hidden><span class="bouquet-message"></span></div>' +
       '<div class="bouquet-music-card" hidden><span class="bouquet-music-title">Musique du jour</span><iframe class="bouquet-music-frame" title="Musique du jour" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>' +
       (showControls
-        ? '<div class="bouquet-bar"><span class="bouquet-nav"><button data-act="prev" title="Précédent">‹</button><button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note">' + escapeChar(message) + '</span><span class="bouquet-nav"><button data-act="tools" title="Plus">✿</button><button data-act="next" title="Suivant">›</button></span></div>' +
+        ? '<div class="bouquet-bar"><span class="bouquet-nav">' + (showNav ? '<button data-act="prev" title="Précédent">‹</button>' : '') + '<button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note"></span><span class="bouquet-nav"><button data-act="tools" title="Plus">✿</button>' + (showNav ? '<button data-act="next" title="Suivant">›</button>' : '') + '</span></div>' +
           '<div class="bouquet-tools" hidden>' +
           '<button data-act="fiche">Fiche botanique</button>' +
           '<button data-act="offer">Offrir ce bouquet</button>' +
@@ -1148,7 +1149,7 @@
       host.style.background = current.bg;
       label.textContent = current.icon + "  " + current.name;
       count.textContent = "Jour " + current.day + " / 24";
-      setNote(current.message ? current.message : (current.scent ? "Parfum : " + current.scent : message));
+      setNote(current.scent ? "Parfum : " + current.scent : "");
       closePanel();
       needRedraw = true;
       applyPhoto();

@@ -448,9 +448,7 @@
     }
   };
 
-  function hasJoined() {
-    try { return localStorage.getItem("cecile-joined") === "1"; } catch (e) { return false; }
-  }
+  function hasJoined() { return false; }
 
   function isPhoneLayout() {
     return true;

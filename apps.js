@@ -119,7 +119,7 @@
           api.setTitle("Bouquet — bloqué");
           return;
         }
-        const controller = global.BouquetEngine.mount({ container: body, index: index, message: bouquet.message });
+        const controller = global.BouquetEngine.mount({ container: body, index: index, message: bouquet.message, showControls: false, showNav: false, creatures: false, plain: true });
         api.setTitle("Bouquet — " + bouquet.name);
         return function () { controller.destroy(); };
       }

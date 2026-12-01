@@ -584,6 +584,7 @@
     const secret = !!opt.secret;
     const glow = !!opt.glow;
     const mood = opt.mood || null;
+    const plain = !!opt.plain;
     const data = scene;
     const pts = data[0], flowers = data[1], babies = data[2], sparkles = data[3], bouquet = data[4];
     const chars = Array.from({ length: rows }, () => Array(cols).fill(" "));
@@ -629,9 +630,11 @@
       }
     }
 
-    for (const h of hearts) {
-      const col = mod(Math.trunc((h[0] + 0.015 * Math.sin(t * 1.2 + h[3])) * cols), cols);
-      plot(col, Math.trunc(h[1] * viewRows), -50, "♥", h[4]);
+    if (!plain) {
+      for (const h of hearts) {
+        const col = mod(Math.trunc((h[0] + 0.015 * Math.sin(t * 1.2 + h[3])) * cols), cols);
+        plot(col, Math.trunc(h[1] * viewRows), -50, "♥", h[4]);
+      }
     }
 
     for (const p of pts) {
@@ -817,20 +820,22 @@
       }
     }
 
-    for (const baby of babies) {
-      const p = project(baby[0], baby[1], baby[2]);
-      const star = Math.sin(t * 2 + baby[3]) > 0.6;
-      plot(p[0], p[1], p[2] + 0.02, star ? "*" : "·", star ? 231 : 255);
-    }
-    for (const sp of sparkles) {
-      const p = project(sp[0], sp[1], sp[2]);
-      const tw = Math.sin(t * sp[4] + sp[3]);
-      if (tw > 0.85) plot(p[0], p[1], p[2], "*", 231);
-      else if (tw > 0.4) plot(p[0], p[1], p[2], "+", 225);
-      else if (tw > 0.0) plot(p[0], p[1], p[2], "·", 218);
+    if (!plain) {
+      for (const baby of babies) {
+        const p = project(baby[0], baby[1], baby[2]);
+        const star = Math.sin(t * 2 + baby[3]) > 0.6;
+        plot(p[0], p[1], p[2] + 0.02, star ? "*" : "·", star ? 231 : 255);
+      }
+      for (const sp of sparkles) {
+        const p = project(sp[0], sp[1], sp[2]);
+        const tw = Math.sin(t * sp[4] + sp[3]);
+        if (tw > 0.85) plot(p[0], p[1], p[2], "*", 231);
+        else if (tw > 0.4) plot(p[0], p[1], p[2], "+", 225);
+        else if (tw > 0.0) plot(p[0], p[1], p[2], "·", 218);
+      }
     }
 
-    if (opt.creatures !== false) {
+    if (opt.creatures !== false && !plain) {
       const bee = project(0.38 * Math.sin(t * 0.75), 0.52 + 0.08 * Math.sin(t * 1.8), 0.18);
       const bx = Math.round(bee[0]), by = Math.round(bee[1]);
       const flap = Math.sin(t * 22) > 0;
@@ -856,9 +861,11 @@
       plot(fx, fy + 1, 1e7, "v", 226);
       plot(fx - 3, fy + 1, 1e7, "·", 225);
     }
-    for (const fl of flowers) {
-      const dew = project(fl[0][0] - 0.03, fl[0][1] - fl[5] * 0.85, fl[0][2] + 0.02);
-      if (Math.sin(t * 2.2 + fl[6]) > 0.35) plot(dew[0], dew[1], dew[2] + 0.2, "°", 255);
+    if (!plain) {
+      for (const fl of flowers) {
+        const dew = project(fl[0][0] - 0.03, fl[0][1] - fl[5] * 0.85, fl[0][2] + 0.02);
+        if (Math.sin(t * 2.2 + fl[6]) > 0.35) plot(dew[0], dew[1], dew[2] + 0.2, "°", 255);
+      }
     }
     if (secret) {
       const word = "JE T'AIME";
@@ -921,7 +928,7 @@
       ".bouquet-host .bouquet-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}" +
       ".bouquet-host .bouquet-bar button{height:22px;min-width:26px;padding:0 7px;border:1px solid #6b5b82;background:#211a33;color:#e8dff5;font:inherit;cursor:pointer}" +
       ".bouquet-host .bouquet-bar button:hover{background:#3a2b55}" +
-      ".bouquet-host .bouquet-note{flex:1;min-width:0;padding:0 6px;text-align:center;overflow:visible;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;opacity:.85;line-height:1.25}" +
+      ".bouquet-host .bouquet-separator{flex:0 0 auto;height:1px;margin:6px 12px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}" +
       ".bouquet-host [hidden]{display:none!important}" +
       ".bouquet-host .bouquet-tools{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;padding:8px;border-radius:12px;background:rgba(18,10,30,.94);border:1px solid rgba(255,255,255,.16);z-index:3}" +
       ".bouquet-host .bouquet-tools button{height:24px;padding:0 8px;border:1px solid #6b5b82;border-radius:10px;background:#2a1f40;color:#f4eaff;font:inherit;cursor:pointer}" +
@@ -970,9 +977,12 @@
     host.classList.add("bouquet-host");
     host.innerHTML =
       '<div class="bouquet-photo-card" hidden><img class="bouquet-photo" alt=""><span class="bouquet-photo-caption"></span></div>' +
+      '<div class="bouquet-separator" aria-hidden="true"></div>' +
       '<div class="bouquet-stage"><pre class="bouquet-screen"></pre><div class="bouquet-head"><span class="bouquet-name"></span><span class="bouquet-count"></span></div></div>' +
       '<pre class="bouquet-probe">' + Array(10).fill("MMMMMMMMMM").join("\n") + "</pre>" +
+      '<div class="bouquet-separator" aria-hidden="true"></div>' +
       '<div class="bouquet-message-card" hidden><span class="bouquet-message"></span></div>' +
+      '<div class="bouquet-separator" aria-hidden="true"></div>' +
       '<div class="bouquet-music-card" hidden><span class="bouquet-music-title">Musique du jour</span><iframe class="bouquet-music-frame" title="Musique du jour" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>' +
       (showControls
         ? '<div class="bouquet-bar"><span class="bouquet-nav">' + (showNav ? '<button data-act="prev" title="Précédent">‹</button>' : '') + '<button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note"></span><span class="bouquet-nav"><button data-act="tools" title="Plus">✿</button>' + (showNav ? '<button data-act="next" title="Suivant">›</button>' : '') + '</span></div>' +
@@ -1001,7 +1011,6 @@
     const bar = host.querySelector(".bouquet-bar");
     const tools = host.querySelector(".bouquet-tools");
     const panel = host.querySelector(".bouquet-panel");
-    const note = host.querySelector(".bouquet-note");
 
     let current = BOUQUETS[index];
     let scene = buildScene(current);
@@ -1043,9 +1052,7 @@
       needRedraw = true;
     }
 
-    function setNote(text) {
-      if (note) note.textContent = text;
-    }
+    function setNote(text) {}
 
     function photoCandidates(bouquet) {
       const list = [];

@@ -50,15 +50,10 @@
   let toastTimer = 0;
   let callTimer = 0;
 
-  function readJoined() {
-    try { return localStorage.getItem(STORAGE_JOINED) === "1"; } catch (e) { return false; }
-  }
+  function readJoined() { return false; }
 
   function saveJoined(value) {
-    try {
-      if (value) localStorage.setItem(STORAGE_JOINED, "1");
-      else localStorage.removeItem(STORAGE_JOINED);
-    } catch (e) {}
+    try { localStorage.removeItem(STORAGE_JOINED); } catch (e) {}
   }
 
   function isPhone() {
@@ -287,6 +282,7 @@
   document.getElementById("phone-back").addEventListener("click", closeApp);
   document.getElementById("phone-app-close").addEventListener("click", closeApp);
 
+  try { localStorage.removeItem(STORAGE_JOINED); } catch (e) {}
   joined = readJoined();
   buildMonths();
   buildDays();

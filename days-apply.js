@@ -63,6 +63,10 @@
       if (own(patch, "photoMessage")) bouquet.photoMessage = patch.photoMessage;
       if (own(patch, "photoAlt")) bouquet.photoAlt = patch.photoAlt;
       if (own(patch, "message")) bouquet.message = patch.message;
+      if (own(patch, "music")) bouquet.music = patch.music;
+      if (own(patch, "spotify")) bouquet.spotify = patch.spotify;
+      if (own(patch, "track")) bouquet.track = patch.track;
+      if (own(patch, "song")) bouquet.song = patch.song;
 
       if (own(patch, "title") && !own(bouquetPatch, "name")) bouquet.name = patch.title;
       if (own(patch, "enabled")) bouquet.enabled = patch.enabled;

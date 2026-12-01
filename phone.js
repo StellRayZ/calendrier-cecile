@@ -236,13 +236,15 @@
   function showHome() {
     closeApp();
     if (global.AdventCalendar) global.AdventCalendar.hide();
-    if (joined && isPhone()) phoneEl.hidden = false;
+    if (joined) phoneEl.hidden = false;
   }
 
   function applyState() {
     joinEl.hidden = joined;
-    document.body.classList.toggle("phone-mode", joined && isPhone());
-    phoneEl.hidden = !(joined && isPhone());
+    document.body.classList.toggle("phone-mode", joined);
+    document.body.classList.toggle("phone-only", joined);
+    document.body.classList.toggle("desktop-mode", false);
+    phoneEl.hidden = !joined;
     if (!joined) closeApp();
   }
 
@@ -260,27 +262,7 @@
 
   }
 
-  function buildMiniBouquets() {
-    const strip = document.getElementById("mini-bouquets");
-    if (!strip) return;
-    const bouquets = (global.BouquetEngine && global.BouquetEngine.BOUQUETS) || [];
-    strip.innerHTML = "";
-    bouquets.forEach(function (bouquet, index) {
-      if (global.ADVENT_ONLY_DAY_1 && bouquet.day !== 1) return;
-      if (bouquet.enabled === false) return;
-      if (global.ADVENT_LOCK_BOUQUETS && bouquet.enabled !== true) return;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "mini-bouquet";
-      button.style.setProperty("--accent", bouquet.accent);
-      button.title = "Jour " + bouquet.day + " · " + bouquet.name;
-      button.setAttribute("aria-label", "Jour " + bouquet.day + " : " + bouquet.name);
-      button.innerHTML = '<span>' + bouquet.icon + "</span><small>" + bouquet.day + "</small>";
-      button.addEventListener("click", function () { openApp("bouquet", { index: index }); });
-      strip.appendChild(button);
-    });
-  }
-
+  function buildMiniBouquets() { return null; }
   function buildDock() {
     DOCK_ITEMS.forEach(function (item) {
       const button = document.createElement("button");
@@ -309,7 +291,6 @@
   buildMonths();
   buildDays();
   buildTiles();
-  buildMiniBouquets();
   buildDock();
   updateTime();
   setInterval(updateTime, 20000);

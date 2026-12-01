@@ -174,6 +174,16 @@
     cleanup = null;
   }
 
+  function formatDate(date) {
+    return date.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+
+  function formatGiftDay(def) {
+    const date = formatDate(unlockAt(def.day));
+    const code = def.dayCode || def.code || ("J" + def.day + "-" + unlockAt(def.day).getFullYear() + "-" + String(unlockAt(def.day).getMonth() + 1).padStart(2, "0") + "-" + String(unlockAt(def.day).getDate()).padStart(2, "0"));
+    return "Jour " + def.day + " / 24 · " + date + " · code " + code;
+  }
+
   function setGiftHeader(dayText, title, intro) {
     giftDay.textContent = dayText;
     giftTitle.textContent = title || "";
@@ -320,7 +330,7 @@
     if (options.info) {
       setGiftHeader("Le calendrier", def.title, def.intro);
     } else {
-      setGiftHeader("Jour " + def.day + " / 24", def.title, def.intro);
+      setGiftHeader(formatGiftDay(def), def.title, def.intro);
       markOpened(Number(def.day));
     }
 
@@ -443,7 +453,7 @@
   }
 
   function isPhoneLayout() {
-    return !!global.matchMedia && global.matchMedia("(max-width: 720px)").matches;
+    return true;
   }
 
   if (hasJoined() && !isPhoneLayout()) show();

@@ -905,15 +905,19 @@
     styleInjected = true;
     const css = document.createElement("style");
     css.textContent =
-      ".bouquet-host{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;font-family:Consolas,'Courier New',monospace}" +
+      ".bouquet-host{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;font-family:Consolas,'Courier New',monospace}" +
       ".bouquet-host .bouquet-photo-card{flex:0 0 auto;margin:8px 8px 0;padding:8px;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);max-height:38%;overflow:hidden}" +
       ".bouquet-host .bouquet-photo{display:block;width:100%;height:auto;max-height:34vh;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:rgba(0,0,0,.2)}" +
       ".bouquet-host .bouquet-photo-caption{display:block;margin-top:6px;font-size:11px;line-height:1.35;color:#f4eaff;text-align:center}" +
-      ".bouquet-host .bouquet-stage{position:relative;flex:1 1 auto;inset:auto;width:100%;min-height:120px;display:grid;place-items:center;overflow:hidden}" +
+      ".bouquet-host .bouquet-stage{position:relative;flex:0 0 auto;inset:auto;width:100%;height:min(52vh,360px);min-height:180px;display:grid;place-items:center;overflow:hidden;margin-top:8px}" +
       ".bouquet-host pre.bouquet-screen{margin:0;max-width:100%;font:inherit;font-size:clamp(7px,1.15vw,15px);line-height:1;white-space:pre;user-select:none}" +
       ".bouquet-host pre.bouquet-probe{position:absolute;visibility:hidden;pointer-events:none;font:inherit;font-size:clamp(7px,1.15vw,15px);line-height:1;white-space:pre}" +
       ".bouquet-host .bouquet-head{position:absolute;top:6px;left:8px;right:8px;z-index:1;display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.5px;color:rgba(255,255,255,.55);pointer-events:none}" +
-      ".bouquet-host .bouquet-bar{position:relative;flex:0 0 auto;left:auto;right:auto;bottom:auto;min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.09);font-size:11px;color:#e8dff5}" +
+      ".bouquet-host .bouquet-message-card{flex:0 0 auto;margin:8px;padding:10px 12px;border-radius:10px;background:rgba(250,246,255,.94);color:#3a2c4c;border:1px solid rgba(255,255,255,.16);font-family:Georgia,serif;font-size:12px;line-height:1.5;white-space:pre-wrap}" +
+      ".bouquet-host .bouquet-music-card{flex:0 0 auto;margin:0 8px 8px;padding:8px;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12)}" +
+      ".bouquet-host .bouquet-music-title{display:block;margin:0 0 6px;font-size:11px;color:#f4eaff;text-align:center}" +
+      ".bouquet-host .bouquet-music-card iframe{display:block;width:100%;height:152px;border:0;border-radius:8px;background:#fff}" +
+      ".bouquet-host .bouquet-bar{position:sticky;flex:0 0 auto;left:auto;right:auto;bottom:0;min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.09);font-size:11px;color:#e8dff5;z-index:2}" +
       ".bouquet-host .bouquet-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}" +
       ".bouquet-host .bouquet-bar button{height:22px;min-width:26px;padding:0 7px;border:1px solid #6b5b82;background:#211a33;color:#e8dff5;font:inherit;cursor:pointer}" +
       ".bouquet-host .bouquet-bar button:hover{background:#3a2b55}" +
@@ -965,9 +969,10 @@
     host.classList.add("bouquet-host");
     host.innerHTML =
       '<div class="bouquet-photo-card" hidden><img class="bouquet-photo" alt=""><span class="bouquet-photo-caption"></span></div>' +
-      '<div class="bouquet-stage"><pre class="bouquet-screen"></pre></div>' +
+      '<div class="bouquet-stage"><pre class="bouquet-screen"></pre><div class="bouquet-head"><span class="bouquet-name"></span><span class="bouquet-count"></span></div></div>' +
       '<pre class="bouquet-probe">' + Array(10).fill("MMMMMMMMMM").join("\n") + "</pre>" +
-      '<div class="bouquet-head"><span class="bouquet-name"></span><span class="bouquet-count"></span></div>' +
+      '<div class="bouquet-message-card" hidden><span class="bouquet-message"></span></div>' +
+      '<div class="bouquet-music-card" hidden><span class="bouquet-music-title">Musique du jour</span><iframe class="bouquet-music-frame" title="Musique du jour" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>' +
       (showControls
         ? '<div class="bouquet-bar"><span class="bouquet-nav"><button data-act="prev" title="Précédent">‹</button><button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note">' + escapeChar(message) + '</span><span class="bouquet-nav"><button data-act="tools" title="Plus">✿</button><button data-act="next" title="Suivant">›</button></span></div>' +
           '<div class="bouquet-tools" hidden>' +
@@ -985,6 +990,10 @@
     const photoCard = host.querySelector(".bouquet-photo-card");
     const photo = host.querySelector(".bouquet-photo");
     const photoCaption = host.querySelector(".bouquet-photo-caption");
+    const messageCard = host.querySelector(".bouquet-message-card");
+    const messageEl = host.querySelector(".bouquet-message");
+    const musicCard = host.querySelector(".bouquet-music-card");
+    const musicFrame = host.querySelector(".bouquet-music-frame");
     const probe = host.querySelector(".bouquet-probe");
     const label = host.querySelector(".bouquet-name");
     const count = host.querySelector(".bouquet-count");
@@ -1094,6 +1103,39 @@
       next(0);
     }
 
+    function spotifyEmbedUrl(value) {
+      if (!value) return null;
+      let raw = value;
+      if (typeof raw === "object") raw = raw.src || raw.url || raw.uri || raw.track || null;
+      if (!raw) return null;
+      raw = String(raw);
+      if (raw.indexOf("open.spotify.com/embed/") !== -1) return raw;
+      if (raw.indexOf("spotify:track:") === 0) return "https://open.spotify.com/embed/track/" + raw.slice("spotify:track:".length);
+      const match = raw.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/i);
+      if (!match) return null;
+      return "https://open.spotify.com/embed/" + match[1] + "/" + match[2] + "?utm_source=generator";
+    }
+
+    function applyMusic() {
+      if (!musicCard || !musicFrame) return;
+      const source = current.music || current.spotify || current.track || current.song || null;
+      const embed = spotifyEmbedUrl(source);
+      if (!embed) {
+        musicCard.hidden = true;
+        musicFrame.removeAttribute("src");
+        return;
+      }
+      musicFrame.src = embed;
+      musicCard.hidden = false;
+    }
+
+    function applyMessage() {
+      if (!messageCard || !messageEl) return;
+      const text = current.message || message || "";
+      messageEl.textContent = text;
+      messageCard.hidden = !text;
+    }
+
     function select(i) {
       index = mod(i, BOUQUETS.length);
       current = BOUQUETS[index];
@@ -1110,6 +1152,8 @@
       closePanel();
       needRedraw = true;
       applyPhoto();
+      applyMusic();
+      applyMessage();
     }
 
     function togglePause() {
@@ -1198,6 +1242,8 @@
       closePanel();
       needRedraw = true;
       applyPhoto();
+      applyMusic();
+      applyMessage();
     }
 
     function cycleMood() {

@@ -10,23 +10,23 @@ window.ADVENT_DATA = {
       kind: "app",
       appId: "bouquet",
       args: { index: 0 },
-      title: "Un lys blanc",
-      intro: "Bienvenue dans ton calendrier, Cécile. Une case par jour, une fleur à la fois. On commence tout doucement, avec un lys blanc comme le matin."
+      title: "Lys blancs du matin",
+      intro: "Bienvenue dans ton calendrier, Cécile. Une case par jour, une fleur à la fois. On commence tout doucement, avec des lys blancs comme le matin."
     },
     {
       day: 2,
       kind: "app",
       appId: "bouquet",
       args: { index: 1 },
-      title: "Une marguerite",
-      intro: "Deuxième jour, deuxième fleur. Une petite marguerite qui suit le soleil, même quand il se cache."
+      title: "Marguerites du matin",
+      intro: "Deuxième jour, déjà un petit bouquet. Des marguerites qui suivent le soleil, même quand il se cache."
     },
     {
       day: 3,
       kind: "app",
       appId: "bouquet",
       args: { index: 2 },
-      title: "Deux tulipes",
+      title: "Tulipes jumelles",
       intro: "Elles se penchent l'une vers l'autre dès qu'il y a du vent. Je trouvais que ça nous ressemblait."
     },
     {
@@ -34,8 +34,8 @@ window.ADVENT_DATA = {
       kind: "app",
       appId: "bouquet",
       args: { index: 3 },
-      title: "Une rose seule",
-      intro: "Une rose, juste une. Pour te rappeler qu'on n'a pas besoin de beaucoup pour dire beaucoup."
+      title: "Roses du premier jour",
+      intro: "Des roses, juste ce qu'il faut. Pour te rappeler qu'on n'a pas besoin de beaucoup pour dire beaucoup."
     },
     {
       day: 5,

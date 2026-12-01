@@ -192,8 +192,8 @@
   const SUNF = function (pal) { return spec("sunflower", pal, DARK_CENTER, 18, 0.18); };
   const PEONYF = function (pal) { return spec("peony", pal, GOLD_CENTER, 9, 0.16); };
 
-  const COUNTS = [1, 1, 2, 2, 5, 6, 6, 7, 7, 10, 11, 11, 12, 12, 15, 16, 16, 17, 17, 20, 21, 22, 23, 26];
-  const SPREADS = [0.30, 0.30, 0.36, 0.36, 0.50, 0.52, 0.54, 0.56, 0.58, 0.64, 0.66, 0.68, 0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90, 0.94];
+  const COUNTS = [5, 5, 6, 6, 7, 8, 8, 9, 9, 11, 12, 12, 13, 13, 16, 17, 17, 18, 18, 21, 22, 23, 24, 26];
+  const SPREADS = [0.58, 0.58, 0.58, 0.60, 0.62, 0.62, 0.64, 0.64, 0.66, 0.68, 0.68, 0.70, 0.70, 0.72, 0.74, 0.74, 0.76, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.90];
   const BGS = [
     "radial-gradient(circle at 50% 38%, #2d2036 0%, #0a0710 72%)",
     "radial-gradient(circle at 50% 38%, #3a2138 0%, #0d0712 72%)",
@@ -204,10 +204,10 @@
   ];
 
   const DEFS = [
-    { name: "Un lys blanc", icon: "◇", accent: "#e8dff5", flowers: [LILYF(WHITE)], scent: "lin propre et miel", botany: "Lys solitaire, famille des lis blancs. Pousse lentement, mais ne se dément jamais.", secret: "Tu es ma lumière." },
-    { name: "Une marguerite", icon: "✿", accent: "#fff1cf", flowers: [DAISYF(IVORY)], scent: "rosée du matin", botany: "Marguerite des prés. Son cœur d'or suit le soleil, même quand il se cache.", secret: "Ton sourire compte." },
-    { name: "Deux tulipes", icon: "❀", accent: "#ff9fc0", flowers: [TULIPF(PINK), TULIPF(RED)], scent: "printemps sucré", botany: "Tulipes jumelles. Elles se penchent l'une vers l'autre dès qu'il y a du vent.", secret: "On est deux." },
-    { name: "Une rose seule", icon: "❦", accent: "#ff7d9c", flowers: [ROSEF(RED)], scent: "rose ancienne", botany: "Rose rouge, seul spécimen. Les pétales se déplient un à un, sans se presser.", secret: "Je commence." },
+    { name: "Lys blancs du matin", icon: "◇", accent: "#e8dff5", flowers: [LILYF(WHITE)], scent: "lin propre et miel", botany: "Lys blancs, famille des lis. Ils poussent lentement, mais ne se démentent jamais.", secret: "Tu es ma lumière." },
+    { name: "Marguerites du matin", icon: "✿", accent: "#fff1cf", flowers: [DAISYF(IVORY)], scent: "rosée du matin", botany: "Marguerites des prés. Leur cœur d'or suit le soleil, même quand il se cache.", secret: "Ton sourire compte." },
+    { name: "Tulipes jumelles", icon: "❀", accent: "#ff9fc0", flowers: [TULIPF(PINK), TULIPF(RED)], scent: "printemps sucré", botany: "Tulipes jumelles. Elles se penchent l'une vers l'autre dès qu'il y a du vent.", secret: "On est deux." },
+    { name: "Roses du premier jour", icon: "❦", accent: "#ff7d9c", flowers: [ROSEF(RED)], scent: "rose ancienne", botany: "Roses rouges. Les pétales se déplient un à un, sans se presser.", secret: "Je commence." },
     { name: "Premier bouquet", icon: "✾", accent: "#f7d8e8", flowers: [LILYF(WHITE), DAISYF(IVORY), LILYF(BLUSH)], scent: "lin, miel et rosée", botany: "Premier palier : lys blancs, marguerites et lisianthus. Familles mêlées, cœur léger.", secret: "Ça grandit." },
     { name: "Roses rouges", icon: "❦", accent: "#ff6f91", flowers: [ROSEF(RED), ROSEF(BURGUNDY)], scent: "rose et framboise", botany: "Deux roses écarlates. Leur parfum tient dans une phrase courte.", secret: "Je pense à toi." },
     { name: "Tournesols", icon: "✺", accent: "#ffcf5a", flowers: [SUNF(YELLOW), DAISYF(ORANGE)], scent: "foin chaud et soleil", botany: "Tournesols, grandes tiges droites. Ils tournent la tête vers ce qui les fait vivre.", secret: "Tu es mon orientation." },
@@ -248,8 +248,8 @@
       seed: 21 + i * 137,
       count: COUNTS[i],
       spread: SPREADS[i],
-      top: 88 + (tier - 1) * 2,
-      drop: 40 + tier * 5,
+      top: 88 + tier,
+      drop: 56 + tier * 2,
       folds: 3 + tier,
       greens: tier > 3 ? GREENS : SAGE,
       paper: tier >= 3 ? PAPER : IVORY,
@@ -257,7 +257,7 @@
       hearts: [168, 205, 211, 218, 225, 231],
       flowers: def.flowers,
       altFlowers: day === 24 ? [SUNF(YELLOW), LILYF(WHITE), ROSEF(RED), PEONYF(PINK), DAISYF(IVORY)] : null,
-      pot: { r: 0.16 + tier * 0.035, h: 0.10 + tier * 0.018, pal: tier >= 3 ? PAPER : KRAFT },
+      pot: { r: 0.10 + tier * 0.022, h: 0.08 + tier * 0.012, pal: tier >= 3 ? PAPER : KRAFT },
       transform: day === 24,
       file: "bouquet-" + String(day).padStart(2, "0") + ".htm"
     };
@@ -374,7 +374,7 @@
     const heads = [];
 
     for (let i = 0; i < N; i++) {
-      const el = (bouquet.top - bouquet.drop * Math.sqrt(i / (N - 1))) * Math.PI / 180;
+      const el = (bouquet.top - bouquet.drop * Math.sqrt(i / Math.max(1, N - 1))) * Math.PI / 180;
       const az = i * golden;
       const d = [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)];
       const pos = add(C, d, D * rnd.uniform(0.92, 1.05));
@@ -489,7 +489,8 @@
     }
 
     const babies = [];
-    for (let i = 0; i < 90; i++) {
+    const babyCount = Math.min(90, 24 + N * 4);
+    for (let i = 0; i < babyCount; i++) {
       const a = rnd.random() * 2 * Math.PI;
       const el = rnd.uniform(0.3, 1.4);
       const rr = rnd.uniform(0.40, 0.58);
@@ -499,7 +500,8 @@
       ]);
     }
     const sparkles = [];
-    for (let i = 0; i < 30; i++) {
+    const sparkleCount = Math.min(30, 8 + N);
+    for (let i = 0; i < sparkleCount; i++) {
       const a = rnd.random() * 2 * Math.PI;
       const rr = rnd.uniform(0.75, 0.95);
       sparkles.push([
@@ -623,8 +625,8 @@
       const x = fl[0][0], y = fl[0][1], z = fl[0][2];
       const kind = fl[1], basePal = fl[2], center = fl[3], nPet = fl[4], baseR = fl[5], seed = fl[6], idx = fl[7] || 0;
       const pal = mood ? (mood[fl[1]] || basePal) : basePal;
-      const bloom = Math.max(0.18, Math.min(1, grow * 2.2 - idx * 0.04));
-      const R = baseR * (0.3 + 0.7 * bloom) * (wither ? 0.86 : 1);
+      const bloom = Math.max(0.42, Math.min(1, 0.45 + 0.55 * grow - idx * 0.008));
+      const R = baseR * (0.55 + 0.45 * bloom) * (wither ? 0.86 : 1);
       const pf = projectF(x, y, z);
       const fx = pf[0], fy = pf[1], zt = pf[2], f = pf[3];
       const rx = R * f * sxScale, ry = R * f * scale;
@@ -824,7 +826,7 @@
     const message = opts.message || DEFAULT_MESSAGE;
     const showControls = opts.showControls !== false;
     const state = {
-      grow: 0,
+      grow: 0.45,
       wither: false,
       secret: false,
       glow: document.body && document.body.dataset && document.body.dataset.theme === "night",
@@ -917,7 +919,7 @@
       altScene = current.transform ? buildScene(Object.assign({}, current, { flowers: current.altFlowers, name: "Bouquet final — éternel" })) : null;
       usingAlt = false;
       hearts.length = 0;
-      state.grow = 0;
+      state.grow = 0.45;
       growStart = performance.now();
       host.style.background = current.bg;
       label.textContent = current.icon + "  " + current.name;
@@ -1000,7 +1002,7 @@
       for (let i = 0; i < 8; i++) flowers.push(spec(kind, pal[i % pal.length], center, pet, r));
       current = Object.assign({}, current, { flowers: flowers, tier: Math.max(current.tier, 3) });
       scene = buildScene(current);
-      state.grow = 0;
+      state.grow = 0.45;
       growStart = performance.now();
       setNote("Bouquet recomposé ♥");
       closePanel();
@@ -1022,7 +1024,7 @@
       if (dt > 0.1) dt = 0.1;
       if (!paused) {
         animTime += dt;
-        state.grow = Math.min(1, (now - growStart) / 2400);
+        state.grow = Math.min(1, 0.45 + (now - growStart) / 1600 * 0.55);
         updateHearts(hearts, current.hearts, dt);
         if (current.transform && altScene) {
           const nextAlt = Math.cos(animTime * SPIN_SPEED) < 0;

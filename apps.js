@@ -3,6 +3,13 @@
 
   const bouquets = global.BouquetEngine.BOUQUETS;
 
+  function isBouquetEnabled(bouquet) {
+    if (!bouquet) return false;
+    if (global.ADVENT_ONLY_DAY_1 && bouquet.day !== 1) return false;
+    if (bouquet.enabled === false) return false;
+    return !global.ADVENT_LOCK_BOUQUETS || bouquet.enabled === true;
+  }
+
   function read(key, fallback) {
     try {
       const value = localStorage.getItem(key);
@@ -26,7 +33,7 @@
         body.innerHTML =
           '<div class="letter-paper">' +
           '<h2>Le calendrier de Cécile</h2>' +
-          "<p>Les 24 cases sont toujours là, avec leurs bouquets, leurs mots et leurs petits secrets.</p>" +
+          "<p>" + (global.ADVENT_ONLY_DAY_1 ? "Le jour 1 est accessible pour l'instant, les autres cases sont bloquées." : "Les 24 cases sont toujours là, avec leurs bouquets, leurs mots et leurs petits secrets.") + "</p>" +
           '<p>Tu peux rouvrir le calendrier quand tu veux, puis revenir ici.</p>' +
           '<button class="win-button" data-act="calendar">Rouvrir le calendrier ♥</button>' +
           "</div>";
@@ -54,6 +61,7 @@
         const grid = body.querySelector(".file-grid");
 
         bouquets.forEach((b, i) => {
+          if (!isBouquetEnabled(b)) return;
           const card = document.createElement("div");
           card.className = "file-card";
           card.tabIndex = 0;
@@ -86,7 +94,7 @@
         document.addEventListener("cecile:secret", onSecret);
 
         body.querySelector('[data-tool="refresh"]').addEventListener("click", () => {
-          api.toast("24 bouquets + 1 secret ♥");
+          api.toast("Liste actualisée ♥");
         });
 
         return function () { document.removeEventListener("cecile:secret", onSecret); };
@@ -100,9 +108,19 @@
       height: 560,
       build: function (body, api) {
         const index = Math.max(0, Math.min(bouquets.length - 1, Number((api.args && api.args.index) || 0)));
+        const bouquet = bouquets[index];
         body.classList.add("flush");
-        const controller = global.BouquetEngine.mount({ container: body, index: index });
-        api.setTitle("Bouquet — " + bouquets[index].name);
+        if (!isBouquetEnabled(bouquet)) {
+          body.innerHTML =
+            '<div class="letter-paper">' +
+            "<h2>Bouquet bloqué</h2>" +
+            "<p>Ce bouquet est pour l'instant bloqué.</p>" +
+            "</div>";
+          api.setTitle("Bouquet — bloqué");
+          return;
+        }
+        const controller = global.BouquetEngine.mount({ container: body, index: index, message: bouquet.message });
+        api.setTitle("Bouquet — " + bouquet.name);
         return function () { controller.destroy(); };
       }
     },

@@ -10,32 +10,32 @@ window.ADVENT_DATA = {
       kind: "app",
       appId: "bouquet",
       args: { index: 0 },
-      title: "Lys blancs du matin",
-      intro: "Bienvenue dans ton calendrier, Cécile. Une case par jour, une fleur à la fois. On commence tout doucement, avec des lys blancs comme le matin."
+      title: "La première fleur",
+      intro: "Bienvenue dans ton calendrier, Cécile. Une case par jour, une fleur à la fois. Aujourd'hui, une seule fleur, toute simple : un lys blanc pour commencer."
     },
     {
       day: 2,
       kind: "app",
       appId: "bouquet",
       args: { index: 1 },
-      title: "Marguerites du matin",
-      intro: "Deuxième jour, déjà un petit bouquet. Des marguerites qui suivent le soleil, même quand il se cache."
+      title: "Pivoine blanche",
+      intro: "Deuxième jour, deux pivoines. Leurs pétales s'ouvrent doucement, comme une main qu'on n'ose pas encore tenir."
     },
     {
       day: 3,
       kind: "app",
       appId: "bouquet",
       args: { index: 2 },
-      title: "Tulipes jumelles",
-      intro: "Elles se penchent l'une vers l'autre dès qu'il y a du vent. Je trouvais que ça nous ressemblait."
+      title: "Anémones",
+      intro: "Troisième jour, trois anémones au cœur sombre. Elles ont l'air fragiles, mais elles tiennent tête au vent."
     },
     {
       day: 4,
       kind: "app",
       appId: "bouquet",
       args: { index: 3 },
-      title: "Roses du premier jour",
-      intro: "Des roses, juste ce qu'il faut. Pour te rappeler qu'on n'a pas besoin de beaucoup pour dire beaucoup."
+      title: "Œillets",
+      intro: "Des œillets frisés, découpés comme aux ciseaux. Pour te rappeler qu'on n'a pas besoin de beaucoup pour dire beaucoup."
     },
     {
       day: 5,

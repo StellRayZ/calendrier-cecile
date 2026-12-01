@@ -1,0 +1,2 @@
+window.ADVENT_DAY_OVERRIDES = window.ADVENT_DAY_OVERRIDES || {};
+window.ADVENT_DAY_OVERRIDES[21] = {};

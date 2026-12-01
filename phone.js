@@ -266,6 +266,9 @@
     const bouquets = (global.BouquetEngine && global.BouquetEngine.BOUQUETS) || [];
     strip.innerHTML = "";
     bouquets.forEach(function (bouquet, index) {
+      if (global.ADVENT_ONLY_DAY_1 && bouquet.day !== 1) return;
+      if (bouquet.enabled === false) return;
+      if (global.ADVENT_LOCK_BOUQUETS && bouquet.enabled !== true) return;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "mini-bouquet";

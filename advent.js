@@ -7,7 +7,8 @@
   const STORAGE_OPENED = "cecile-advent-opened";
   const STORAGE_DONE = "cecile-advent-desktop";
   const STORAGE_PREVIEW = "cecile-advent-preview";
-  const FORCE_ALL_OPEN = true;
+  const FORCE_ALL_OPEN = false;
+  const ONLY_DAY_1 = global.ADVENT_ONLY_DAY_1 !== false;
 
   const advent = document.getElementById("advent");
   const grid = document.getElementById("advent-grid");
@@ -69,6 +70,7 @@
   }
 
   function isUnlocked(day, now) {
+    if (ONLY_DAY_1) return day === 1;
     return FORCE_ALL_OPEN || isPreview() || now.getTime() >= unlockAt(day).getTime();
   }
 
@@ -88,7 +90,7 @@
   }
 
   function doorLabel(def, unlocked) {
-    if (!unlocked) return "ouvre le " + def.day + " déc.";
+    if (!unlocked) return ONLY_DAY_1 ? "bloqué" : "ouvre le " + def.day + " déc.";
     return def.title || "";
   }
 
@@ -102,7 +104,9 @@
     if (openCount) openCount.textContent = String(count);
 
     if (sub) {
-      if (FORCE_ALL_OPEN) {
+      if (ONLY_DAY_1) {
+        sub.textContent = "Seul le jour 1 est accessible pour l'instant.";
+      } else if (FORCE_ALL_OPEN) {
         sub.textContent = "Toutes les cases sont ouvertes. Une fleur par jour, jusqu'au bouquet final.";
       } else if (now.getTime() < start.getTime()) {
         const left = Math.max(1, Math.ceil((start.getTime() - now.getTime()) / DAY_MS));
@@ -118,7 +122,7 @@
       }
     }
 
-    if (bureauBtn) bureauBtn.hidden = !(opened.has(24) || hasDesktop());
+    if (bureauBtn) bureauBtn.hidden = ONLY_DAY_1 || !(opened.has(24) || hasDesktop());
 
     if (!grid) return;
     grid.innerHTML = "";
@@ -133,9 +137,9 @@
       door.type = "button";
       door.className = "advent-door";
       door.dataset.day = String(day);
-      door.setAttribute("aria-label", "Jour " + day + " : " + (unlocked ? (def.title || "cadeau") : "verrouillé"));
+      door.setAttribute("aria-label", "Jour " + day + " : " + (unlocked ? (def.title || "cadeau") : "bloqué"));
       door.setAttribute("aria-disabled", unlocked ? "false" : "true");
-      door.title = unlocked ? (def.title || "") : "Cette case s'ouvrira le " + day + " décembre";
+      door.title = unlocked ? (def.title || "") : (ONLY_DAY_1 ? "Cette case est bloquée pour l'instant" : "Cette case s'ouvrira le " + day + " décembre");
 
       if (!unlocked) door.classList.add("is-locked");
       if (open) door.classList.add("is-open");
@@ -340,9 +344,9 @@
   function openInfo() {
     openGift({
       title: "Comment ça marche ?",
-      intro: "Une case s'ouvre chaque jour à minuit, du 1er au 24 décembre.",
+      intro: ONLY_DAY_1 ? "Seul le jour 1 est accessible pour l'instant." : "Une case s'ouvre chaque jour à minuit, du 1er au 24 décembre.",
       kind: "note",
-      text: "Si tu rates un jour, aucun souci : les cases passées restent ouvertes. Le 24 décembre, le bureau complet se débloque avec tous les bouquets, la lettre, la musique, le journal et les jeux.\n\nPour installer l'appli : sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». Sur Android, menu puis « Installer l'application »."
+      text: ONLY_DAY_1 ? "Les autres cases sont bloquées pour l'instant. Pour installer l'appli : sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». Sur Android, menu puis « Installer l'application »." : "Si tu rates un jour, aucun souci : les cases passées restent ouvertes. Le 24 décembre, le bureau complet se débloque avec tous les bouquets, la lettre, la musique, le journal et les jeux.\n\nPour installer l'appli : sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». Sur Android, menu puis « Installer l'application »."
     }, { info: true });
   }
 
@@ -381,7 +385,7 @@
     const def = byDay.get(day);
     if (!def) return;
     if (!isUnlocked(day, new Date())) {
-      toast("Cette case s'ouvrira le " + day + " décembre ♥");
+      toast(ONLY_DAY_1 ? "Cette case est bloquée pour l'instant" : "Cette case s'ouvrira le " + day + " décembre");
       return;
     }
     openGift(def);
@@ -430,7 +434,7 @@
     render: render,
     open: function (day) {
       const def = byDay.get(Number(day));
-      if (def) openGift(def);
+      if (def && isUnlocked(def.day, new Date())) openGift(def);
     }
   };
 

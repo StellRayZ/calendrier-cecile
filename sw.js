@@ -1,10 +1,12 @@
-const CACHE = "cecile-calendrier-v1";
+const CACHE = "cecile-calendrier-v2";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./advent.css",
+  "./phone.css",
+  "./phone.js",
   "./bouquet-engine.js",
   "./rubik.js",
   "./apps.js",

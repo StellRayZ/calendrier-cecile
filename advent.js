@@ -431,5 +431,17 @@
     }
   };
 
-  show();
+  function hasJoined() {
+    try { return localStorage.getItem("cecile-joined") === "1"; } catch (e) { return false; }
+  }
+
+  function isPhoneLayout() {
+    return !!global.matchMedia && global.matchMedia("(max-width: 720px)").matches;
+  }
+
+  if (hasJoined() && !isPhoneLayout()) show();
+
+  global.addEventListener("cecile:joined", function () {
+    if (!isPhoneLayout()) show();
+  });
 })(window);

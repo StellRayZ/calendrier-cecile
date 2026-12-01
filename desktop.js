@@ -332,6 +332,11 @@
   };
 
   window.addEventListener("cecile:open-desktop", function () {
+    if (document.body.classList.contains("phone-mode")) {
+      if (window.CecilePhone) window.CecilePhone.showHome();
+      toast("Bienvenue dans ton téléphone, Cécile ♥");
+      return;
+    }
     openApp("letter");
     toast("Bienvenue dans ton bureau, Cécile ♥");
   });

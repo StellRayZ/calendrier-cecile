@@ -13,10 +13,53 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="advent.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="advent.css">
+  <link rel="stylesheet" href="phone.css">
 </head>
 <body data-theme="rose">
+  <div id="join" hidden>
+    <div class="join-card" role="dialog" aria-modal="true" aria-labelledby="join-title">
+      <div class="join-heart">♥</div>
+      <p class="join-kicker">Un petit passage secret</p>
+      <h1 id="join-title">Bienvenue dans mon monde</h1>
+      <p class="join-question">Pour rejoindre le site, dis-moi : à quelle date on s'est mis ensemble ?</p>
+      <div class="date-picker">
+        <div class="picker-head"><span>Notre date</span><span class="picker-hint">jour &amp; mois ♥</span></div>
+        <div class="month-row" id="join-months"></div>
+        <div class="day-grid" id="join-days"></div>
+      </div>
+      <p class="join-error" id="join-error" hidden>Pas tout à fait… cherche le jour avec un cœur ♥</p>
+      <button class="join-cta" id="join-submit" type="button">Entrer ♥</button>
+      <p class="join-foot">C'est notre histoire, alors prends ton temps.</p>
+    </div>
+  </div>
+
+  <div id="phone">
+    <div class="phone-status">
+      <span id="phone-time"></span>
+      <span class="ps-name">Cécile ♥</span>
+      <span class="ps-icons" aria-hidden="true">▮▮▮ ▰ ♥</span>
+    </div>
+    <div class="phone-home">
+      <div class="phone-greeting">
+        <h1>Bonjour, Cécile <span>♥</span></h1>
+        <p>Ton petit écran, tes petits cadeaux.</p>
+      </div>
+      <div class="phone-grid" id="phone-grid" aria-label="Les applications"></div>
+    </div>
+    <div class="phone-dock" id="phone-dock" aria-label="Applications rapides"></div>
+    <div class="phone-home-indicator" aria-hidden="true"></div>
+    <div class="phone-app" id="phone-app" hidden>
+      <div class="phone-app-bar">
+        <button id="phone-back" type="button" aria-label="Retour">‹</button>
+        <span class="phone-app-title" id="phone-app-title"></span>
+        <button id="phone-app-close" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div class="phone-app-body" id="phone-app-body"></div>
+    </div>
+  </div>
+
   <div id="desktop">
     <div id="icons"></div>
     <div id="windows"></div>
@@ -80,5 +123,6 @@
   <script src="advent-data.js"></script>
   <script src="desktop.js"></script>
   <script src="advent.js"></script>
+  <script src="phone.js"></script>
 </body>
 </html>

@@ -659,10 +659,11 @@
       ".bouquet-host pre.bouquet-screen{margin:0;font:inherit;font-size:clamp(7px,1.15vw,15px);line-height:1;white-space:pre;user-select:none}" +
       ".bouquet-host pre.bouquet-probe{position:absolute;visibility:hidden;pointer-events:none;font:inherit;font-size:clamp(7px,1.15vw,15px);line-height:1;white-space:pre}" +
       ".bouquet-host .bouquet-head{position:absolute;top:6px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.5px;color:rgba(255,255,255,.55);pointer-events:none}" +
-      ".bouquet-host .bouquet-bar{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.09);font-size:11px;color:#e8dff5}" +
+      ".bouquet-host .bouquet-bar{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.09);font-size:11px;color:#e8dff5}" +
+      ".bouquet-host .bouquet-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}" +
       ".bouquet-host .bouquet-bar button{height:22px;min-width:26px;padding:0 7px;border:1px solid #6b5b82;background:#211a33;color:#e8dff5;font:inherit;cursor:pointer}" +
       ".bouquet-host .bouquet-bar button:hover{background:#3a2b55}" +
-      ".bouquet-host .bouquet-note{opacity:.75}" +
+      ".bouquet-host .bouquet-note{flex:1;min-width:0;padding:0 6px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.75}" +
       ".bouquet-host.is-paused .bouquet-stage{filter:saturate(.7)}";
     document.head.appendChild(css);
   }
@@ -682,7 +683,7 @@
       '<pre class="bouquet-probe">' + Array(10).fill("MMMMMMMMMM").join("\n") + "</pre>" +
       '<div class="bouquet-head"><span class="bouquet-name"></span><span class="bouquet-count"></span></div>' +
       (showControls
-        ? '<div class="bouquet-bar"><button data-act="prev" title="Précédent">‹</button><button data-act="pause" title="Pause">❚❚</button><button data-act="next" title="Suivant">›</button><span class="bouquet-note">' + escapeChar(message) + "</span></div>"
+        ? '<div class="bouquet-bar"><span class="bouquet-nav"><button data-act="prev" title="Précédent">‹</button><button data-act="pause" title="Pause">❚❚</button></span><span class="bouquet-note">' + escapeChar(message) + '</span><span class="bouquet-nav"><button data-act="next" title="Suivant">›</button></span></div>'
         : "");
 
     const screen = host.querySelector(".bouquet-screen");

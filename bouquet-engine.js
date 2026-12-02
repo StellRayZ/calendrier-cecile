@@ -913,22 +913,22 @@
     const css = document.createElement("style");
     css.textContent =
       ".bouquet-host{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;background:transparent!important;font-family:Consolas,'Courier New',monospace}" +
-      ".bouquet-host .bouquet-photo-card{flex:0 0 auto;margin:6px 10px 0;padding:6px;border-radius:14px;background:rgba(45,30,62,.92);border:1px solid rgba(255,255,255,.10);max-height:38%;overflow:hidden}" +
+      ".bouquet-host .bouquet-photo-card{flex:0 0 auto;height:auto!important;margin:6px 10px 0;padding:6px;border-radius:14px;background:rgba(45,30,62,.92);border:1px solid rgba(255,255,255,.10);max-height:38%;overflow:hidden}" +
       ".bouquet-host .bouquet-photo{display:block;width:100%;height:auto;max-height:34vh;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:rgba(0,0,0,.2)}" +
       ".bouquet-host .bouquet-photo-caption{display:block;margin-top:6px;font-size:11px;line-height:1.35;color:#f4eaff;text-align:center}" +
-      ".bouquet-host .bouquet-stage{position:relative;flex:0 0 auto;inset:auto;width:auto;height:min(40vh,290px);min-height:160px;display:grid;place-items:center;overflow:hidden;margin:4px 10px 0;border-radius:18px;background:radial-gradient(circle at 50% 30%,#3a2b4f 0%,#1c1329 70%,#140d1e 100%);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(40,20,60,.20)}" +
+      ".bouquet-host .bouquet-stage{position:relative;flex:0 0 auto;inset:auto;width:auto;height:min(40vh,290px)!important;min-height:160px;display:grid;place-items:center;overflow:hidden;margin:4px 10px 0;border-radius:18px;background:radial-gradient(circle at 50% 30%,#3a2b4f 0%,#1c1329 70%,#140d1e 100%);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(40,20,60,.20)}" +
       ".bouquet-host pre.bouquet-screen{margin:0;max-width:100%;font:inherit;font-size:clamp(7px,1.15vw,15px);line-height:1;white-space:pre;user-select:none}" +
       ".bouquet-host pre.bouquet-probe{position:absolute;visibility:hidden;pointer-events:none;font:inherit;font-size:clamp(7px,1.15vw,15px);line-height:1;white-space:pre}" +
       ".bouquet-host .bouquet-head{position:absolute;top:6px;left:8px;right:8px;z-index:1;display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.5px;color:rgba(255,255,255,.55);pointer-events:none}" +
-      ".bouquet-host .bouquet-message-card{flex:0 0 auto;margin:6px 10px;padding:10px 12px;border-radius:14px;background:rgba(250,246,255,.96);color:#3a2c4c;border:1px solid #e7dcf3;box-shadow:0 4px 14px rgba(60,40,90,.10);font-family:Georgia,serif;font-size:12px;line-height:1.5;white-space:pre-wrap}" +
-      ".bouquet-host .bouquet-music-card{flex:0 0 auto;margin:0 10px 8px;padding:8px;border-radius:14px;background:rgba(45,30,62,.92);border:1px solid rgba(255,255,255,.10)}" +
+      ".bouquet-host .bouquet-message-card{flex:0 0 auto;height:auto!important;margin:6px 10px;padding:10px 12px;border-radius:14px;background:rgba(250,246,255,.96);color:#3a2c4c;border:1px solid #e7dcf3;box-shadow:0 4px 14px rgba(60,40,90,.10);font-family:Georgia,serif;font-size:12px;line-height:1.5;white-space:pre-wrap}" +
+      ".bouquet-host .bouquet-music-card{flex:0 0 auto;height:auto!important;margin:0 10px 8px;padding:8px;border-radius:14px;background:rgba(45,30,62,.92);border:1px solid rgba(255,255,255,.10)}" +
       ".bouquet-host .bouquet-music-title{display:block;margin:0 0 6px;font-size:11px;color:#f4eaff;text-align:center}" +
       ".bouquet-host .bouquet-music-card iframe{display:block;width:100%;height:152px;border:0;border-radius:8px;background:#fff}" +
       ".bouquet-host .bouquet-bar{position:sticky;flex:0 0 auto;left:auto;right:auto;bottom:0;min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.09);font-size:11px;color:#e8dff5;z-index:2}" +
       ".bouquet-host .bouquet-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}" +
       ".bouquet-host .bouquet-bar button{height:22px;min-width:26px;padding:0 7px;border:1px solid #6b5b82;background:#211a33;color:#e8dff5;font:inherit;cursor:pointer}" +
       ".bouquet-host .bouquet-bar button:hover{background:#3a2b55}" +
-      ".bouquet-host .bouquet-separator{flex:0 0 auto;height:1px;margin:3px 18px;background:linear-gradient(90deg,transparent,rgba(139,111,214,.30),transparent)}" +
+      ".bouquet-host .bouquet-separator{flex:0 0 auto;height:1px!important;min-height:0!important;max-height:1px!important;margin:3px 18px;overflow:hidden;background:linear-gradient(90deg,transparent,rgba(139,111,214,.30),transparent)}" +
       ".bouquet-host [hidden]{display:none!important}" +
       ".bouquet-host .bouquet-tools{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;padding:8px;border-radius:12px;background:rgba(18,10,30,.94);border:1px solid rgba(255,255,255,.16);z-index:3}" +
       ".bouquet-host .bouquet-tools button{height:24px;padding:0 8px;border:1px solid #6b5b82;border-radius:10px;background:#2a1f40;color:#f4eaff;font:inherit;cursor:pointer}" +

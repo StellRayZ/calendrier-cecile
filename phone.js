@@ -247,7 +247,7 @@
     TILES.forEach(function (tile) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "phone-tile";
+      button.className = "phone-tile" + (tile.id !== "calendar" ? " is-locked" : "");
       button.innerHTML =
         '<span class="tile-icon" style="background:' + tile.bg + '">' + tile.glyph + "</span>" +
         '<span class="tile-label">' + tile.label + "</span>";
@@ -262,7 +262,7 @@
     DOCK_ITEMS.forEach(function (item) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "dock-btn" + (item.heart ? " dock-heart" : "");
+      button.className = "dock-btn" + (item.heart ? " dock-heart" : "") + (item.id !== "dialer" ? " is-locked" : "");
       button.textContent = item.glyph;
       button.setAttribute("aria-label", item.label);
       button.title = item.label;

@@ -245,13 +245,20 @@
 
   function buildTiles() {
     TILES.forEach(function (tile) {
+      const locked = tile.id !== "calendar";
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "phone-tile" + (tile.id !== "calendar" ? " is-locked" : "");
+      button.className = "phone-tile" + (locked ? " is-locked" : "");
       button.innerHTML =
-        '<span class="tile-icon" style="background:' + tile.bg + '">' + tile.glyph + "</span>" +
-        '<span class="tile-label">' + tile.label + "</span>";
-      button.addEventListener("click", function () { openApp(tile.id); });
+        '<span class="tile-icon" style="background:' + tile.bg + '">' + tile.glyph +
+          (locked ? '<span class="tile-lock" aria-hidden="true">🔒</span>' : "") +
+        "</span>" +
+        '<span class="tile-label">' + tile.label + "</span>" +
+        (locked ? '<span class="tile-locked-text">Cadenas verrouillé</span>' : "");
+      button.addEventListener("click", function () {
+        if (locked) { toast("Cadenas verrouillé ♥"); return; }
+        openApp(tile.id);
+      });
       gridEl.appendChild(button);
     });
 
@@ -262,11 +269,11 @@
     DOCK_ITEMS.forEach(function (item) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "dock-btn" + (item.heart ? " dock-heart" : "") + (item.id !== "dialer" ? " is-locked" : "");
-      button.textContent = item.glyph;
-      button.setAttribute("aria-label", item.label);
-      button.title = item.label;
-      button.addEventListener("click", function () { openApp(item.id); });
+      button.className = "dock-btn" + (item.heart ? " dock-heart" : "") + " is-locked";
+      button.innerHTML = item.glyph + '<span class="dock-lock" aria-hidden="true">🔒</span>';
+      button.setAttribute("aria-label", item.label + " (verrouillé)");
+      button.title = item.label + " (verrouillé)";
+      button.addEventListener("click", function () { toast("Cadenas verrouillé ♥"); });
       dockEl.appendChild(button);
     });
   }

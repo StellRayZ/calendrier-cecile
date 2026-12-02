@@ -50,6 +50,38 @@
   let toastTimer = 0;
   let callTimer = 0;
 
+  const STORAGE_OPENED = "cecile-advent-opened";
+  const RUBIK_PERMANENT_FROM = new Date(2026, 11, 3, 0, 0, 0, 0);
+
+  function readOpenedDays() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_OPENED) || "[]");
+      return new Set(Array.isArray(raw) ? raw.map(Number) : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function isRubikUnlocked(now) {
+    const date = now || new Date();
+    if (date.getTime() >= RUBIK_PERMANENT_FROM.getTime()) return true;
+    return readOpenedDays().has(2);
+  }
+
+  function isTileUnlocked(id) {
+    if (id === "calendar") return true;
+    if (id === "rubik") return isRubikUnlocked();
+    return false;
+  }
+
+  function hasSeenRubik() {
+    try { return localStorage.getItem("cecile-rubik-seen") === "1"; } catch (e) { return false; }
+  }
+
+  function markRubikSeen() {
+    try { localStorage.setItem("cecile-rubik-seen", "1"); } catch (e) {}
+  }
+
   function readJoined() { return false; }
 
   function saveJoined(value) {
@@ -200,6 +232,7 @@
       global.AdventCalendar.show();
       return;
     }
+    if (id === "rubik") markRubikSeen();
     const app = PHONE_APPS[id] || (global.CecileApps && global.CecileApps[id]);
     if (!app) return;
 
@@ -226,6 +259,7 @@
     appEl.hidden = true;
     appBody.innerHTML = "";
     appBody.className = "phone-app-body";
+    buildTiles();
   }
 
   function showHome() {
@@ -244,11 +278,13 @@
   }
 
   function buildTiles() {
+    gridEl.innerHTML = "";
     TILES.forEach(function (tile) {
-      const locked = tile.id !== "calendar";
+      const locked = !isTileUnlocked(tile.id);
+      const fresh = tile.id === "rubik" && !locked && !hasSeenRubik();
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "phone-tile" + (locked ? " is-locked" : "");
+      button.className = "phone-tile" + (locked ? " is-locked" : "") + (fresh ? " tile-fresh" : "");
       button.innerHTML =
         '<span class="tile-icon" style="background:' + tile.bg + '">' + tile.glyph +
           (locked ? '<span class="tile-lock" aria-hidden="true">🔒</span>' : "") +

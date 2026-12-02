@@ -412,6 +412,13 @@
   bureauBtn.addEventListener("click", enterDesktop);
   infoBtn.addEventListener("click", openInfo);
 
+  const homeBtn = document.getElementById("advent-home");
+  if (homeBtn) {
+    homeBtn.addEventListener("click", function () {
+      if (global.CecilePhone) global.CecilePhone.showHome();
+    });
+  }
+
   if (installBtn) {
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();

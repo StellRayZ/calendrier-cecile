@@ -548,3 +548,24 @@ body.phone-mode #toast { display: none !important; }
 .date-card p { margin: 0 0 14px; font-size: 12px; line-height: 1.6; }
 .date-big { font-family: Georgia, serif; font-size: 38px; color: #d9668c; letter-spacing: .04em; }
 .date-card .win-button { margin-top: 14px; }
+
+/* --- Petits radis décoratifs --- */
+.radis {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  width: 32px;
+  height: 32px;
+  background: url("icons/radis.svg") center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28));
+}
+
+/* Petit halo sur l'appli fraîchement débloquée (Rubik) */
+.phone-tile.tile-fresh .tile-icon {
+  animation: tile-fresh-glow 2.4s ease-in-out infinite;
+}
+@keyframes tile-fresh-glow {
+  0%, 100% { box-shadow: 0 9px 20px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .4), 0 0 0 0 rgba(255, 168, 120, 0); }
+  50% { box-shadow: 0 9px 20px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .4), 0 0 0 4px rgba(255, 168, 120, .45); }
+}

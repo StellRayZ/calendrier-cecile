@@ -9,7 +9,7 @@
   var bouquets = global.BouquetEngine && Array.isArray(global.BouquetEngine.BOUQUETS) ? global.BouquetEngine.BOUQUETS : [];
 
   if (typeof global.ADVENT_LOCK_BOUQUETS !== "boolean") global.ADVENT_LOCK_BOUQUETS = true;
-  if (typeof global.ADVENT_ONLY_DAY_1 !== "boolean") global.ADVENT_ONLY_DAY_1 = true;
+  if (typeof global.ADVENT_ONLY_DAY_1 !== "boolean") global.ADVENT_ONLY_DAY_1 = false;
 
   function own(obj, key) {
     return Object.prototype.hasOwnProperty.call(obj, key);

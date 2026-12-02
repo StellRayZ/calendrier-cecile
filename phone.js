@@ -68,9 +68,16 @@
     return readOpenedDays().has(2);
   }
 
+  function isGameUnlocked(now) {
+    const date = now || new Date();
+    if (date.getTime() >= RUBIK_PERMANENT_FROM.getTime()) return true;
+    return readOpenedDays().has(3);
+  }
+
   function isTileUnlocked(id) {
     if (id === "calendar") return true;
     if (id === "rubik") return isRubikUnlocked();
+    if (id === "game") return isGameUnlocked();
     return false;
   }
 

@@ -37,7 +37,8 @@
   function readOpened() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_OPENED) || "[]");
-      return new Set(Array.isArray(raw) ? raw.map(Number) : []);
+      const nums = (Array.isArray(raw) ? raw : []).map(Number).filter(function (n) { return Number.isFinite(n); });
+      return new Set(nums);
     } catch (e) {
       return new Set();
     }
@@ -94,9 +95,9 @@
     return def.title || "";
   }
 
-  function render() {
+  function render(openedSet) {
     const now = new Date();
-    const opened = readOpened();
+    const opened = openedSet || readOpened();
     const start = unlockAt(1);
     const end = new Date(data.year, 11, 25, 0, 0, 0, 0);
     const count = days.filter(function (d) { return opened.has(Number(d.day)); }).length;
@@ -311,11 +312,13 @@
   }
 
   function markOpened(day) {
+    const num = Number(day);
+    if (!Number.isFinite(num)) return;
     const opened = readOpened();
-    if (!opened.has(day)) {
-      opened.add(day);
+    if (!opened.has(num)) {
+      opened.add(num);
       saveOpened(opened);
-      render();
+      render(opened);
     }
   }
 

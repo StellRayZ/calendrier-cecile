@@ -90,11 +90,47 @@
     return seconds.toFixed(2) + " s";
   }
 
-  function averageOfFive(times) {
-    if (times.length < 5) return null;
-    const last = times.slice(-5).slice().sort((a, b) => a - b);
-    return (last[1] + last[2] + last[3]) / 3;
+  function averageOf(times) {
+    if (!times.length) return null;
+    let sum = 0;
+    for (let i = 0; i < times.length; i++) sum += times[i];
+    return sum / times.length;
   }
+
+  function formatTotal(ms) {
+    const totalSec = ms / 1000;
+    if (totalSec < 60) return totalSec.toFixed(1) + " s";
+    const minutes = Math.floor(totalSec / 60);
+    const seconds = Math.round(totalSec % 60);
+    return minutes + " min " + seconds + " s";
+  }
+
+  function levelFor(bestMs) {
+    if (bestMs === null || bestMs === undefined) return "Bienvenue au club des cubeurs ♥";
+    const seconds = bestMs / 1000;
+    if (seconds < 10) return "Légende vivante du cube ★";
+    if (seconds < 15) return "Machine à résoudre ★";
+    if (seconds < 20) return "Doigts de fée ★";
+    if (seconds < 30) return "Speedcubeuse confirmée ★";
+    if (seconds < 40) return "Ça commence à aller vite ★";
+    if (seconds < 60) return "Cubeuse du dimanche ★";
+    return "Apprentie cubeuse ★";
+  }
+
+  const DEFIS = [
+    "Résous le cube en moins de 30 secondes. Allez, tu peux le faire !",
+    "Bats ton meilleur temps d'au moins une seconde.",
+    "Mélange le cube les yeux fermés, puis résous-le normalement.",
+    "Fais une résolution en commençant par la face jaune.",
+    "Résous sans regarder le chrono avant la fin.",
+    "Essaie une méthode différente, Roux ou ZZ, juste pour le fun.",
+    "Enchaîne 3 résolutions et surveille ta moyenne.",
+    "Résous en expliquant chaque étape à voix haute.",
+    "Tente un temps palindrome, genre 33.33 ou 44.44.",
+    "Fais 25 coups de mélange au lieu de 20, pour le challenge.",
+    "Résous en gardant le sourire du début à la fin.",
+    "Essaie de battre ta moyenne, sans forcer."
+  ];
 
   function build(body, api) {
     let cube = solved();
@@ -117,27 +153,33 @@
       '<div class="rubik-buttons"><button class="win-button" data-act="new">Nouveau mélange</button>' +
       '<button class="win-button" data-act="scramble">Mélanger le cube</button>' +
       '<button class="win-button" data-act="solve">Résolu</button></div>' +
-      '<div class="rubik-timer">0.00 s</div>' +
-      '<div class="rubik-state">Appuie sur Espace pour lancer l\'inspection</div>' +
+      '<div class="rubik-timer" role="button" tabindex="0">0.00 s</div>' +
+      '<div class="rubik-start" role="button" tabindex="0">Lancer l\'inspection</div>' +
+      '<div class="rubik-state">Touche le chrono (ou Espace) pour lancer l\'inspection</div>' +
       '<div class="rubik-stats"><span>Meilleur : <b class="rubik-best">—</b></span>' +
-      '<span>Moyenne 5 : <b class="rubik-ao5">—</b></span></div>' +
+      '<span>Moyenne : <b class="rubik-avg">—</b></span></div>' +
       '<div class="rubik-times"></div></div>' +
       '<div class="rubik-right"><div class="cube-scene"><div class="cube">' +
       FACES.map((face) => '<div class="cube-face face-' + face + '" data-face="' + face + '"><div class="stickers"></div></div>').join("") +
       '</div></div><div class="cube-hint">Glisse sur le cube pour le faire tourner</div></div></div>' +
-      '<div class="rubik-algos"><h3>Petits algorithmes utiles</h3>' +
-      '<div>Sexy move &nbsp;·&nbsp; R U R\' U\'</div>' +
-      '<div>Sledgehammer &nbsp;·&nbsp; R\' F R F</div>' +
-      '<div>OLL ligne &nbsp;·&nbsp; F R U R\' U\' F\'</div>' +
-      '<div>T-perm &nbsp;·&nbsp; R U R\' U\' R\' F R2 U\' R\' U\' R U R\' F\'</div>' +
-      '<p>Ordre : croix blanche → coins → deuxième couche → face jaune → dernière couche.</p></div>';
+      '<div class="rubik-extra"><h3>Coin du cubeur</h3>' +
+      '<div class="rubik-level"><span class="level-text">Bienvenue au club des cubeurs ♥</span></div>' +
+      '<div class="rubik-defi"><p class="defi-text"></p>' +
+      '<button type="button" class="win-button" data-act="defi">Autre défi</button></div>' +
+      '<div class="rubik-mini"><span>Résolutions : <b class="rubik-count">0</b></span>' +
+      '<span>Temps total : <b class="rubik-total">—</b></span></div></div>';
 
     const scrambleEl = body.querySelector(".scramble-text");
     const timerEl = body.querySelector(".rubik-timer");
     const stateEl = body.querySelector(".rubik-state");
     const timesEl = body.querySelector(".rubik-times");
     const bestEl = body.querySelector(".rubik-best");
-    const ao5El = body.querySelector(".rubik-ao5");
+    const avgEl = body.querySelector(".rubik-avg");
+    const startEl = body.querySelector(".rubik-start");
+    const levelEl = body.querySelector(".rubik-level .level-text");
+    const defiEl = body.querySelector(".defi-text");
+    const countEl = body.querySelector(".rubik-count");
+    const totalEl = body.querySelector(".rubik-total");
     const cubeEl = body.querySelector(".cube");
 
     function paintCube() {
@@ -156,9 +198,13 @@
     }
 
     function paintStats() {
-      bestEl.textContent = times.length ? formatTime(Math.min.apply(null, times)) : "—";
-      const avg = averageOfFive(times);
-      ao5El.textContent = avg === null ? "—" : formatTime(avg);
+      const best = times.length ? Math.min.apply(null, times) : null;
+      bestEl.textContent = best === null ? "—" : formatTime(best);
+      const avg = averageOf(times);
+      avgEl.textContent = avg === null ? "—" : formatTime(avg);
+      levelEl.textContent = levelFor(best);
+      countEl.textContent = String(times.length);
+      totalEl.textContent = times.length ? formatTotal(times.reduce((a, b) => a + b, 0)) : "—";
       timesEl.innerHTML = times.slice(-8).map((t) => "<span>" + formatTime(t) + "</span>").join("");
     }
 
@@ -172,10 +218,15 @@
       else if (mode === "stopped") timerEl.textContent = formatTime(elapsed);
       else timerEl.textContent = "0.00 s";
       stateEl.textContent =
-        mode === "inspect" ? "Inspection… Espace pour démarrer" :
-        mode === "running" ? "En cours… Espace pour arrêter" :
-        mode === "stopped" ? "Espace pour une nouvelle inspection" :
-        "Appuie sur Espace pour lancer l'inspection";
+        mode === "inspect" ? "Inspection… touche pour démarrer" :
+        mode === "running" ? "En cours… touche pour arrêter" :
+        mode === "stopped" ? "Touche pour une nouvelle inspection" :
+        "Touche le chrono (ou Espace) pour lancer l'inspection";
+      startEl.textContent =
+        mode === "running" ? "Arrêter le chrono" :
+        mode === "inspect" ? "Démarrer le chrono" :
+        mode === "stopped" ? "Nouvelle inspection" :
+        "Lancer l'inspection";
     }
 
     function newScramble() {
@@ -221,15 +272,19 @@
       paint();
     }
 
+    function advance() {
+      if (mode === "running") stopTimer();
+      else if (mode === "inspect") startTimer();
+      else if (mode === "stopped") { newScramble(); startInspection(); }
+      else startInspection();
+    }
+
     function onKey(e) {
       if (e.code !== "Space") return;
       const tag = document.activeElement && document.activeElement.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       e.preventDefault();
-      if (mode === "running") stopTimer();
-      else if (mode === "inspect") startTimer();
-      else if (mode === "stopped") { newScramble(); startInspection(); }
-      else startInspection();
+      advance();
     }
     document.addEventListener("keydown", onKey);
 
@@ -242,6 +297,20 @@
     body.querySelector('[data-act="solve"]').addEventListener("click", () => {
       cube = solved();
       paint();
+    });
+
+    startEl.addEventListener("click", advance);
+    timerEl.addEventListener("click", advance);
+
+    let defiIndex = Math.floor(Math.random() * DEFIS.length);
+    function paintDefi() { defiEl.textContent = DEFIS[defiIndex]; }
+    paintDefi();
+    body.querySelector('[data-act="defi"]').addEventListener("click", () => {
+      const previous = defiIndex;
+      while (defiIndex === previous && DEFIS.length > 1) {
+        defiIndex = Math.floor(Math.random() * DEFIS.length);
+      }
+      paintDefi();
     });
 
     const scene = body.querySelector(".cube-scene");

@@ -421,7 +421,13 @@ body[data-theme="mint"] { --wall: radial-gradient(circle at 75% 25%, #3d7d6a 0%,
 .scramble-label { font-size: 10px; letter-spacing: 1px; color: #8b6fd6; font-weight: bold; }
 .scramble-text { font: 16px/1.4 Consolas, monospace; background: #fff; border: 1px solid #c8bed8; padding: 10px; margin: 4px 0 10px; min-height: 46px; word-break: break-word; }
 .rubik-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.rubik-timer { font: 38px/1 Consolas, monospace; color: #4b3b8f; text-align: center; padding: 8px 4px; background: #efe8fa; border: 1px solid #c8bed8; }
+.rubik-timer { font: 38px/1 Consolas, monospace; color: #4b3b8f; text-align: center; padding: 8px 4px; background: #efe8fa; border: 1px solid #c8bed8; cursor: pointer; user-select: none; -webkit-user-select: none; transition: background .15s; }
+.rubik-timer:hover { background: #e7dcfa; }
+.rubik-timer:active { transform: scale(.995); }
+.rubik-start { display: block; width: 100%; margin: 0 0 10px; padding: 9px 10px; text-align: center; font: bold 13px Tahoma, sans-serif; color: #fff; background: linear-gradient(180deg, #8b6fd6, #6b4fc0); border: 1px solid #5a3fb0; border-radius: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.rubik-start:hover { filter: brightness(1.06); }
+.rubik-start:active { transform: translateY(1px); }
+.rubik-start:focus-visible { outline: 2px solid #ff9fbe; outline-offset: 2px; }
 .rubik-state { text-align: center; color: #716684; font-size: 10px; margin: 6px 0 12px; }
 .rubik-stats { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; margin-bottom: 8px; }
 .rubik-times { display: flex; flex-wrap: wrap; gap: 5px; font: 10px Consolas, monospace; color: #4b3b8f; }
@@ -439,9 +445,20 @@ body[data-theme="mint"] { --wall: radial-gradient(circle at 75% 25%, #3d7d6a 0%,
 .face-U { transform: rotateX(90deg) translateZ(45px); }
 .face-D { transform: rotateX(-90deg) translateZ(45px); }
 .cube-hint { text-align: center; color: #8a7fa0; font-size: 10px; margin-top: 6px; }
-.rubik-algos { margin-top: 14px; border-top: 1px solid #c8bed8; padding-top: 10px; font: 11px/1.6 Consolas, monospace; color: #4b3b8f; }
-.rubik-algos h3 { margin: 0 0 6px; font: bold 12px Tahoma, sans-serif; }
-.rubik-algos p { margin: 8px 0 0; color: #716684; }
+.rubik-extra { margin-top: 14px; border-top: 1px solid #c8bed8; padding-top: 10px; }
+.rubik-extra h3 { margin: 0 0 8px; font: bold 12px Tahoma, sans-serif; color: #4b3b8f; }
+.rubik-level { background: linear-gradient(135deg, #efe8fa, #faf7ff); border: 1px solid #d8cde8; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; color: #4b3b8f; font: bold 12px Tahoma, sans-serif; }
+.rubik-defi { background: #fff; border: 1px dashed #c8bed8; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+.rubik-defi .defi-text { margin: 0 0 8px; font: 12px/1.45 Tahoma, sans-serif; color: #4b3b8f; min-height: 34px; }
+.rubik-defi .win-button { font-size: 11px; padding: 5px 10px; }
+.rubik-mini { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #716684; }
+.rubik-mini b { color: #4b3b8f; }
+
+@media (max-width: 620px) {
+  .rubik-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cube-scene { height: 200px; }
+  .rubik-timer { font-size: 32px; }
+}
 
 @media (max-width: 720px) {
   #icons { grid-template-rows: repeat(6, 70px); }

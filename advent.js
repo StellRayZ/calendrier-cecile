@@ -72,6 +72,7 @@
 
   function isUnlocked(day, now) {
     if (ONLY_DAY_1) return day === 1;
+    if (day === 4) return true;
     return FORCE_ALL_OPEN || isPreview() || now.getTime() >= unlockAt(day).getTime();
   }
 

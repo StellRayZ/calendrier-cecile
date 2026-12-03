@@ -356,6 +356,68 @@ body[data-theme="mint"] { --wall: radial-gradient(circle at 75% 25%, #3d7d6a 0%,
 }
 .game-msg { min-height: 16px; margin-top: 8px; color: #8b6fd6; font-size: 11px; }
 
+.puzzle-levels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.puzzle-level { font-size: 11px; padding: 5px 10px; }
+.puzzle-level.is-active { background: #bdb3d1; border-color: #4a3b64 #fff #fff #4a3b64; font-weight: bold; }
+.puzzle-level.is-done { color: #2f735f; }
+.puzzle-level.is-locked { opacity: .45; cursor: not-allowed; }
+.puzzle-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.puzzle-stat { font-weight: bold; color: #4b3b8f; }
+.puzzle-progress { color: #6b6080; font-size: 11px; }
+.puzzle-frame { position: relative; width: 100%; max-width: 420px; margin: 0 auto; }
+.puzzle-board {
+  display: grid;
+  gap: 3px;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  background: #2a2036;
+  border: 1px solid #b6aac9;
+  border-radius: 10px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .35);
+}
+.puzzle-cell {
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: #3b2d4f;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  cursor: pointer;
+  transition: transform .08s ease, filter .12s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.puzzle-cell:hover { filter: brightness(1.06); }
+.puzzle-cell:active { transform: scale(.97); }
+.puzzle-cell.is-blank {
+  background-image: none;
+  background-color: #1b1326;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .7);
+  cursor: default;
+}
+.puzzle-board.is-solved .puzzle-cell { box-shadow: none; }
+.puzzle-solved {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  border-radius: 10px;
+  background: rgba(27, 19, 38, .16);
+}
+.puzzle-solved[hidden] { display: none; }
+.puzzle-solved span {
+  padding: 8px 18px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #fff;
+  background: rgba(139, 111, 214, .92);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(75, 59, 143, .4);
+}
+.puzzle-msg { min-height: 16px; margin-top: 10px; color: #8b6fd6; font-size: 11px; text-align: center; }
+.puzzle-foot { display: flex; justify-content: center; margin-top: 8px; }
+.puzzle-next[hidden] { display: none; }
+
 .player { display: flex; flex-direction: column; gap: 12px; }
 .player-cover {
   height: 130px;

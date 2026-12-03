@@ -17,6 +17,7 @@
     { id: "music", label: "Musique", glyph: "♫", bg: "linear-gradient(145deg,#6d8bdb,#3f5aa8)" },
     { id: "letter", label: "Lettre", glyph: "✉", bg: "linear-gradient(145deg,#58a68c,#2f735f)" },
     { id: "game", label: "Cœurs", glyph: "♥", bg: "linear-gradient(145deg,#ff7d9c,#c94069)" },
+    { id: "puzzle", label: "Puzzle", glyph: "▦", bg: "linear-gradient(145deg,#7cc7e0,#3f86b8)" },
     { id: "rubik", label: "Rubik", glyph: "◫", bg: "linear-gradient(145deg,#f0a35e,#c2682f)" },
     { id: "notre-date", label: "Notre date", glyph: "♥", bg: "linear-gradient(145deg,#ffc3d8,#b05a8e)" },
     { id: "settings", label: "Apparence", glyph: "⚙", bg: "linear-gradient(145deg,#8d8aa8,#555273)" }
@@ -74,19 +75,24 @@
     return readOpenedDays().has(3);
   }
 
+  function isPuzzleUnlocked() {
+    return readOpenedDays().has(4);
+  }
+
   function isTileUnlocked(id) {
     if (id === "calendar") return true;
     if (id === "rubik") return isRubikUnlocked();
     if (id === "game") return isGameUnlocked();
+    if (id === "puzzle") return isPuzzleUnlocked();
     return false;
   }
 
-  function hasSeenRubik() {
-    try { return localStorage.getItem("cecile-rubik-seen") === "1"; } catch (e) { return false; }
+  function hasSeen(id) {
+    try { return localStorage.getItem("cecile-" + id + "-seen") === "1"; } catch (e) { return false; }
   }
 
-  function markRubikSeen() {
-    try { localStorage.setItem("cecile-rubik-seen", "1"); } catch (e) {}
+  function markSeen(id) {
+    try { localStorage.setItem("cecile-" + id + "-seen", "1"); } catch (e) {}
   }
 
   function readJoined() { return false; }
@@ -239,7 +245,7 @@
       global.AdventCalendar.show();
       return;
     }
-    if (id === "rubik") markRubikSeen();
+    if (id === "rubik" || id === "puzzle") markSeen(id);
     const app = PHONE_APPS[id] || (global.CecileApps && global.CecileApps[id]);
     if (!app) return;
 
@@ -288,7 +294,7 @@
     gridEl.innerHTML = "";
     TILES.forEach(function (tile) {
       const locked = !isTileUnlocked(tile.id);
-      const fresh = tile.id === "rubik" && !locked && !hasSeenRubik();
+      const fresh = (tile.id === "rubik" || tile.id === "puzzle") && !locked && !hasSeen(tile.id);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "phone-tile" + (locked ? " is-locked" : "") + (fresh ? " tile-fresh" : "");

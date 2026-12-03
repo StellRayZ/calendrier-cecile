@@ -231,6 +231,239 @@
       }
     },
 
+    puzzle: {
+      title: "Puzzle photo",
+      icon: "▦",
+      width: 560,
+      height: 650,
+      build: function (body, api) {
+        const LEVELS = [
+          { size: 3, label: "3×3", image: "photos/day-04/image0.jpg" },
+          { size: 4, label: "4×4", image: "photos/day-04/image1.jpg" },
+          { size: 5, label: "5×5", image: "photos/day-04/image2.jpg" }
+        ];
+        const DONE_KEY = "cecile-puzzle-done";
+        const TOTAL = LEVELS.length;
+
+        function readDone() {
+          try {
+            const arr = JSON.parse(read(DONE_KEY, "[]"));
+            const list = (Array.isArray(arr) ? arr : []).map(Number).filter(function (n) {
+              return Number.isInteger(n) && n >= 0 && n < TOTAL;
+            });
+            return new Set(list);
+          } catch (e) {
+            return new Set();
+          }
+        }
+
+        function saveDone(set) {
+          write(DONE_KEY, JSON.stringify(Array.from(set).sort(function (a, b) { return a - b; })));
+        }
+
+        function unlocked(i) {
+          return i === 0 || done.has(i - 1);
+        }
+
+        body.innerHTML =
+          '<h1 class="app-heading">Puzzle photo</h1>' +
+          '<p class="app-sub">Trois photos, trois niveaux de plus en plus corsés. Fais glisser les pièces voisines du trou et termine les 3 !</p>' +
+          '<div class="puzzle-levels"></div>' +
+          '<div class="puzzle-top"><span class="puzzle-stat">Coups : <b class="puzzle-moves">0</b></span>' +
+          '<span class="puzzle-progress">Niveaux : <b class="puzzle-done">0</b> / ' + TOTAL + '</span>' +
+          '<button class="win-button" data-act="shuffle">Mélanger</button>' +
+          '<button class="win-button" data-act="peek">Voir la photo</button></div>' +
+          '<div class="puzzle-frame"><div class="puzzle-board" role="grid" aria-label="Puzzle photo"></div>' +
+          '<div class="puzzle-solved" hidden><span>Bravo ! ♥</span></div></div>' +
+          '<p class="puzzle-msg">Clique sur une pièce voisine du trou pour la faire glisser.</p>' +
+          '<div class="puzzle-foot"><button class="win-button puzzle-next" data-act="next" hidden>Niveau suivant ♥</button></div>';
+
+        const board = body.querySelector(".puzzle-board");
+        const levelsEl = body.querySelector(".puzzle-levels");
+        const movesEl = body.querySelector(".puzzle-moves");
+        const doneEl = body.querySelector(".puzzle-done");
+        const msg = body.querySelector(".puzzle-msg");
+        const solvedEl = body.querySelector(".puzzle-solved");
+        const peekBtn = body.querySelector('[data-act="peek"]');
+        const shuffleBtn = body.querySelector('[data-act="shuffle"]');
+        const nextBtn = body.querySelector('[data-act="next"]');
+
+        let done = readDone();
+        let levelIndex = 0;
+        let size = 3;
+        let blank = 8;
+        let imageUrl = "";
+        let order = [];
+        let cells = [];
+        let moves = 0;
+        let solved = false;
+        let peeking = false;
+
+        function indexOfBlank() { return order.indexOf(blank); }
+
+        function neighbors(pos) {
+          const r = Math.floor(pos / size), c = pos % size;
+          const out = [];
+          if (r > 0) out.push(pos - size);
+          if (r < size - 1) out.push(pos + size);
+          if (c > 0) out.push(pos - 1);
+          if (c < size - 1) out.push(pos + 1);
+          return out;
+        }
+
+        function isSolvedOrder() {
+          return order.every(function (v, i) { return v === i; });
+        }
+
+        function paintCell(p) {
+          const cell = cells[p];
+          const piece = order[p];
+          const revealAll = peeking || solved;
+          if (piece === blank && !revealAll) {
+            cell.classList.add("is-blank");
+            cell.style.backgroundImage = "";
+            cell.setAttribute("aria-label", "Trou");
+            return;
+          }
+          cell.classList.remove("is-blank");
+          const src = revealAll ? p : piece;
+          const row = Math.floor(src / size);
+          const col = src % size;
+          cell.style.backgroundImage = "url('" + imageUrl + "')";
+          cell.style.backgroundSize = (size * 100) + "% " + (size * 100) + "%";
+          cell.style.backgroundPosition = (col * 100 / (size - 1)) + "% " + (row * 100 / (size - 1)) + "%";
+          cell.setAttribute("aria-label", "Pièce " + (piece + 1));
+        }
+
+        function paint() {
+          solved = isSolvedOrder();
+          for (let p = 0; p < cells.length; p++) paintCell(p);
+          movesEl.textContent = String(moves);
+          solvedEl.hidden = !solved;
+          board.classList.toggle("is-solved", solved);
+          nextBtn.hidden = !(solved && levelIndex < TOTAL - 1);
+        }
+
+        function renderLevels() {
+          levelsEl.innerHTML = "";
+          LEVELS.forEach(function (lvl, i) {
+            const open = unlocked(i);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "win-button puzzle-level" +
+              (i === levelIndex ? " is-active" : "") +
+              (open ? "" : " is-locked") +
+              (done.has(i) ? " is-done" : "");
+            btn.textContent = "Niveau " + (i + 1) + " · " + lvl.label + (done.has(i) ? " ✓" : "");
+            btn.disabled = !open;
+            btn.addEventListener("click", function () {
+              if (open && i !== levelIndex) startLevel(i);
+            });
+            levelsEl.appendChild(btn);
+          });
+          doneEl.textContent = String(done.size);
+        }
+
+        function startLevel(i) {
+          if (i < 0 || i >= TOTAL || !unlocked(i)) return;
+          levelIndex = i;
+          size = LEVELS[i].size;
+          blank = size * size - 1;
+          imageUrl = LEVELS[i].image;
+          moves = 0;
+          solved = false;
+          peeking = false;
+          peekBtn.textContent = "Voir la photo";
+          solvedEl.hidden = true;
+          board.classList.remove("is-solved");
+          board.style.gridTemplateColumns = "repeat(" + size + ", 1fr)";
+          board.style.gridTemplateRows = "repeat(" + size + ", 1fr)";
+          board.innerHTML = "";
+          cells = [];
+          for (let p = 0; p < size * size; p++) {
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "puzzle-cell";
+            cell.dataset.pos = String(p);
+            board.appendChild(cell);
+            cells.push(cell);
+          }
+          shuffle();
+          renderLevels();
+        }
+
+        function shuffle() {
+          order = [];
+          for (let i = 0; i < size * size; i++) order.push(i);
+          let b = indexOfBlank();
+          let last = -1;
+          const steps = size * size * 16;
+          for (let n = 0; n < steps; n++) {
+            const opts = neighbors(b).filter(function (x) { return x !== last; });
+            const pick = opts[Math.floor(Math.random() * opts.length)];
+            order[b] = order[pick];
+            order[pick] = blank;
+            last = b;
+            b = pick;
+          }
+          if (isSolvedOrder()) { shuffle(); return; }
+          moves = 0;
+          peeking = false;
+          peekBtn.textContent = "Voir la photo";
+          msg.textContent = "Niveau " + (levelIndex + 1) + " · " + LEVELS[levelIndex].label + " : à toi de jouer !";
+          paint();
+        }
+
+        function complete() {
+          if (!done.has(levelIndex)) {
+            done.add(levelIndex);
+            saveDone(done);
+          }
+          renderLevels();
+          if (done.size >= TOTAL) {
+            msg.textContent = "Les 3 puzzles terminés, bravo ma chérie ♥";
+          } else {
+            msg.textContent = "Niveau " + LEVELS[levelIndex].label + " terminé en " + moves + " coups ! ♥";
+          }
+          nextBtn.hidden = !(levelIndex < TOTAL - 1);
+        }
+
+        function tap(p) {
+          if (solved) return;
+          const b = indexOfBlank();
+          if (neighbors(b).indexOf(p) === -1) return;
+          order[b] = order[p];
+          order[p] = blank;
+          moves++;
+          paint();
+          if (solved) {
+            peeking = false;
+            peekBtn.textContent = "Voir la photo";
+            complete();
+          }
+        }
+
+        board.addEventListener("click", function (e) {
+          const cell = e.target.closest(".puzzle-cell");
+          if (!cell) return;
+          tap(Number(cell.dataset.pos));
+        });
+        shuffleBtn.addEventListener("click", shuffle);
+        peekBtn.addEventListener("click", function () {
+          peeking = !peeking;
+          peekBtn.textContent = peeking ? "Cacher la photo" : "Voir la photo";
+          paint();
+        });
+        nextBtn.addEventListener("click", function () {
+          if (levelIndex < TOTAL - 1) startLevel(levelIndex + 1);
+        });
+
+        let start = 0;
+        for (let i = 0; i < TOTAL; i++) { if (!done.has(i)) { start = i; break; } }
+        startLevel(start);
+      }
+    },
+
     rubik: {
       title: "Rubik 3×3",
       icon: "◫",

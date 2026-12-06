@@ -464,6 +464,278 @@
       }
     },
 
+    memory: {
+      title: "Memory des fleurs",
+      icon: "❀",
+      width: 520,
+      height: 640,
+      build: function (body, api) {
+        const DIFFS = [
+          { label: "Facile", pairs: 6 },
+          { label: "Moyen", pairs: 8 },
+          { label: "Difficile", pairs: 10 },
+          { label: "Expert", pairs: 12 }
+        ];
+        const SYMBOLS = ["♥", "★", "✿", "❀", "❁", "✾", "✽", "☀", "♣", "♦", "♠", "♪"];
+        let diff = 0;
+
+        body.innerHTML =
+          '<h1 class="app-heading">Memory des fleurs</h1>' +
+          '<p class="app-sub">Retourne les cartes deux par deux et retrouve toutes les paires. Choisis ta difficulté !</p>' +
+          '<div class="memory-levels"></div>' +
+          '<div class="memory-top"><span class="memory-stat">Paires : <b class="memory-pairs">0</b> / <b class="memory-target">6</b></span>' +
+          '<span class="memory-stat">Essais : <b class="memory-tries">0</b></span>' +
+          '<button class="win-button" data-act="reset">Rejouer</button></div>' +
+          '<div class="memory-grid" role="grid" aria-label="Jeu de memory"></div>' +
+          '<p class="memory-msg">Clique sur une carte pour la retourner.</p>';
+
+        const levelEl = body.querySelector(".memory-levels");
+        const grid = body.querySelector(".memory-grid");
+        const pairsEl = body.querySelector(".memory-pairs");
+        const targetEl = body.querySelector(".memory-target");
+        const triesEl = body.querySelector(".memory-tries");
+        const msg = body.querySelector(".memory-msg");
+        const resetBtn = body.querySelector('[data-act="reset"]');
+
+        let cards = [];
+        let flipped = [];
+        let matched = 0;
+        let tries = 0;
+        let locked = false;
+        let timer = 0;
+
+        function pairsNow() { return DIFFS[diff].pairs; }
+
+        function renderLevels() {
+          levelEl.innerHTML = "";
+          DIFFS.forEach(function (d, i) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "win-button memory-level" + (i === diff ? " is-active" : "");
+            btn.textContent = d.label + " · " + d.pairs + " paires";
+            btn.addEventListener("click", function () {
+              if (i === diff) return;
+              diff = i;
+              renderLevels();
+              build();
+            });
+            levelEl.appendChild(btn);
+          });
+        }
+
+        function build() {
+          clearTimeout(timer);
+          flipped = [];
+          matched = 0;
+          tries = 0;
+          locked = false;
+          pairsEl.textContent = "0";
+          targetEl.textContent = String(pairsNow());
+          triesEl.textContent = "0";
+          msg.textContent = "Clique sur une carte pour la retourner.";
+          const deck = [];
+          SYMBOLS.slice(0, pairsNow()).forEach(function (s) { deck.push(s, s); });
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+          }
+          cards = deck.map(function (symbol) {
+            return { symbol: symbol, el: null, flipped: false, matched: false };
+          });
+          grid.innerHTML = "";
+          cards.forEach(function (card) {
+            const el = document.createElement("button");
+            el.type = "button";
+            el.className = "memory-card";
+            el.innerHTML = '<span class="memory-face">' + card.symbol + "</span>";
+            el.addEventListener("click", function () { flip(card); });
+            grid.appendChild(el);
+            card.el = el;
+          });
+        }
+
+        function flip(card) {
+          if (locked || card.flipped || card.matched) return;
+          card.flipped = true;
+          card.el.classList.add("is-flipped");
+          card.el.setAttribute("aria-label", "Carte " + card.symbol);
+          flipped.push(card);
+          if (flipped.length === 1) return;
+          tries++;
+          triesEl.textContent = String(tries);
+          if (flipped[0].symbol === flipped[1].symbol) {
+            const a = flipped[0], b = flipped[1];
+            flipped = [];
+            a.matched = b.matched = true;
+            a.el.classList.add("is-matched");
+            b.el.classList.add("is-matched");
+            matched++;
+            pairsEl.textContent = String(matched);
+            msg.textContent = matched === pairsNow()
+              ? "Toutes les paires trouvées en " + tries + " essais ! ♥"
+              : "Bien joué, une paire de plus ♥";
+          } else {
+            locked = true;
+            msg.textContent = "Pas tout à fait… regarde bien ♥";
+            timer = setTimeout(function () {
+              flipped.forEach(function (c) {
+                c.flipped = false;
+                c.el.classList.remove("is-flipped");
+                c.el.removeAttribute("aria-label");
+              });
+              flipped = [];
+              locked = false;
+            }, 750);
+          }
+        }
+
+        resetBtn.addEventListener("click", build);
+        renderLevels();
+        build();
+        return function () { clearTimeout(timer); };
+      }
+    },
+
+    morpion: {
+      title: "Morpion",
+      icon: "◯",
+      width: 460,
+      height: 580,
+      build: function (body, api) {
+        const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+        const YOU = "♥", ME = "★";
+
+        body.innerHTML =
+          '<h1 class="app-heading">Morpion</h1>' +
+          '<p class="app-sub">Toi ♥ contre moi ★. Aligne trois symboles pour gagner la manche.</p>' +
+          '<div class="morpion-top"><span class="morpion-stat">Toi ♥ : <b class="morpion-you">0</b></span>' +
+          '<span class="morpion-stat">Moi ★ : <b class="morpion-me">0</b></span>' +
+          '<button class="win-button" data-act="reset">Nouvelle partie</button></div>' +
+          '<div class="morpion-grid" role="grid" aria-label="Morpion"></div>' +
+          '<p class="morpion-msg">À toi de commencer ♥</p>';
+
+        const grid = body.querySelector(".morpion-grid");
+        const msg = body.querySelector(".morpion-msg");
+        const youEl = body.querySelector(".morpion-you");
+        const meEl = body.querySelector(".morpion-me");
+        const resetBtn = body.querySelector('[data-act="reset"]');
+
+        let board = [];
+        let cells = [];
+        let over = false;
+        let turn = "you";
+        let timer = 0;
+        let scoreYou = 0;
+        let scoreMe = 0;
+
+        function winner(mark) {
+          for (let i = 0; i < LINES.length; i++) {
+            const l = LINES[i];
+            if (board[l[0]] === mark && board[l[1]] === mark && board[l[2]] === mark) return l;
+          }
+          return null;
+        }
+
+        function isFull() {
+          return board.every(function (v) { return v; });
+        }
+
+        function play(i, mark, cls) {
+          board[i] = mark;
+          cells[i].textContent = mark;
+          cells[i].classList.add(cls);
+          cells[i].disabled = true;
+        }
+
+        function end(who, line) {
+          over = true;
+          if (line) line.forEach(function (i) { cells[i].classList.add("is-win"); });
+          if (who === "you") {
+            scoreYou++;
+            youEl.textContent = String(scoreYou);
+            msg.textContent = "Bravo ma chérie, tu m'as battu ! ♥";
+          } else if (who === "me") {
+            scoreMe++;
+            meEl.textContent = String(scoreMe);
+            msg.textContent = "Cette fois c'est moi ★… on remet ça ?";
+          } else {
+            msg.textContent = "Match nul, on est trop forts tous les deux ♥";
+          }
+        }
+
+        function chooseAi() {
+          const empties = [];
+          board.forEach(function (v, i) { if (!v) empties.push(i); });
+          for (let k = 0; k < empties.length; k++) {
+            const i = empties[k];
+            board[i] = ME;
+            const win = winner(ME);
+            board[i] = "";
+            if (win) return i;
+          }
+          if (Math.random() < 0.75) {
+            for (let k = 0; k < empties.length; k++) {
+              const i = empties[k];
+              board[i] = YOU;
+              const block = winner(YOU);
+              board[i] = "";
+              if (block) return i;
+            }
+          }
+          if (!board[4] && Math.random() < 0.7) return 4;
+          const corners = [0, 2, 6, 8].filter(function (i) { return !board[i]; });
+          if (corners.length && Math.random() < 0.6) {
+            return corners[Math.floor(Math.random() * corners.length)];
+          }
+          return empties[Math.floor(Math.random() * empties.length)];
+        }
+
+        function aiMove() {
+          if (over) return;
+          const i = chooseAi();
+          if (i === undefined) return;
+          play(i, ME, "is-me");
+          const line = winner(ME);
+          if (line) { end("me", line); return; }
+          if (isFull()) { end("draw"); return; }
+          turn = "you";
+        }
+
+        function move(i) {
+          if (over || turn !== "you" || board[i]) return;
+          play(i, YOU, "is-you");
+          const line = winner(YOU);
+          if (line) { end("you", line); return; }
+          if (isFull()) { end("draw"); return; }
+          turn = "me";
+          timer = setTimeout(aiMove, 350);
+        }
+
+        function build() {
+          clearTimeout(timer);
+          board = ["", "", "", "", "", "", "", "", ""];
+          over = false;
+          turn = "you";
+          msg.textContent = "À toi de commencer ♥";
+          grid.innerHTML = "";
+          cells = [];
+          for (let i = 0; i < 9; i++) {
+            const el = document.createElement("button");
+            el.type = "button";
+            el.className = "morpion-cell";
+            el.dataset.i = String(i);
+            el.addEventListener("click", function () { move(i); });
+            grid.appendChild(el);
+            cells.push(el);
+          }
+        }
+
+        resetBtn.addEventListener("click", build);
+        build();
+        return function () { clearTimeout(timer); };
+      }
+    },
+
     rubik: {
       title: "Rubik 3×3",
       icon: "◫",

@@ -955,6 +955,7 @@
     const host = container || document.body;
     let index = Math.max(0, Math.min(BOUQUETS.length - 1, Number(opts.index) || 0));
     const message = opts.message || DEFAULT_MESSAGE;
+    const preview = opts.preview === true;
     const showControls = opts.showControls !== false;
     const showNav = opts.showNav !== false && !global.ADVENT_ONLY_DAY_1;
     const state = {
@@ -1086,6 +1087,7 @@
 
     function applyPhoto() {
       if (!photo || !photoCard) return;
+      if (preview) { photoCard.hidden = true; return; }
       const token = ++photoToken;
       const candidates = photoCandidates(current);
       function next(i) {
@@ -1126,6 +1128,11 @@
 
     function applyMusic() {
       if (!musicCard || !musicFrame) return;
+      if (preview) {
+        musicCard.hidden = true;
+        musicFrame.removeAttribute("src");
+        return;
+      }
       const source = current.music || current.spotify || current.track || current.song || null;
       const embed = spotifyEmbedUrl(source);
       if (!embed) {
@@ -1139,6 +1146,7 @@
 
     function applyMessage() {
       if (!messageCard || !messageEl) return;
+      if (preview) { messageCard.hidden = true; return; }
       const text = current.message || message || "";
       messageEl.textContent = text;
       messageCard.hidden = !text;

@@ -183,10 +183,11 @@
   display: none;
   flex-direction: column;
   overflow: hidden;
-  background:
+  background: var(--phone-wall,
     radial-gradient(circle at 16% 8%, rgba(255, 159, 190, .24), transparent 40%),
     radial-gradient(circle at 88% 72%, rgba(139, 111, 214, .28), transparent 46%),
-    linear-gradient(170deg, #24163c, #150d26 55%, #0e081b);
+    linear-gradient(170deg, #24163c, #150d26 55%, #0e081b));
+  transition: background 600ms ease;
   color: #fff;
   font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
 }
@@ -549,7 +550,7 @@ body.phone-mode #toast { display: none !important; }
 .date-big { font-family: Georgia, serif; font-size: 38px; color: #d9668c; letter-spacing: .04em; }
 .date-card .win-button { margin-top: 14px; }
 
-/* --- Petits radis décoratifs --- */
+/* --- Petits radis dï¿½coratifs --- */
 .radis {
   position: absolute;
   z-index: -1;
@@ -561,7 +562,7 @@ body.phone-mode #toast { display: none !important; }
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28));
 }
 
-/* Petit halo sur l'appli fraîchement débloquée (Rubik) */
+/* Petit halo sur l'appli fraï¿½chement dï¿½bloquï¿½e (Rubik) */
 .phone-tile.tile-fresh .tile-icon {
   animation: tile-fresh-glow 2.4s ease-in-out infinite;
 }

@@ -55,6 +55,7 @@
 
   const STORAGE_OPENED = "cecile-advent-opened";
   const RUBIK_PERMANENT_FROM = new Date(2026, 11, 3, 0, 0, 0, 0);
+  const NOTRE_DATE_FROM = new Date(2026, 11, 13, 0, 0, 0, 0);
 
   function readOpenedDays() {
     try {
@@ -89,8 +90,24 @@
     return readOpenedDays().has(6);
   }
 
+  function isExplorerUnlocked() {
+    return readOpenedDays().has(7);
+  }
+
+  function isNotreDateUnlocked(now) {
+    const date = now || new Date();
+    return date.getTime() >= NOTRE_DATE_FROM.getTime() || readOpenedDays().has(13);
+  }
+
+  function isSettingsUnlocked() {
+    return readOpenedDays().has(8);
+  }
+
   function isTileUnlocked(id) {
     if (id === "calendar") return true;
+    if (id === "explorer") return isExplorerUnlocked();
+    if (id === "notre-date") return isNotreDateUnlocked();
+    if (id === "settings") return isSettingsUnlocked();
     if (id === "rubik") return isRubikUnlocked();
     if (id === "game") return isGameUnlocked();
     if (id === "puzzle") return isPuzzleUnlocked();
@@ -257,7 +274,7 @@
       global.AdventCalendar.show();
       return;
     }
-    if (id === "rubik" || id === "puzzle" || id === "memory" || id === "morpion") markSeen(id);
+    if (id === "rubik" || id === "puzzle" || id === "memory" || id === "morpion" || id === "explorer" || id === "notre-date" || id === "settings") markSeen(id);
     const app = PHONE_APPS[id] || (global.CecileApps && global.CecileApps[id]);
     if (!app) return;
 
@@ -306,7 +323,7 @@
     gridEl.innerHTML = "";
     TILES.forEach(function (tile) {
       const locked = !isTileUnlocked(tile.id);
-      const fresh = (tile.id === "rubik" || tile.id === "puzzle" || tile.id === "memory" || tile.id === "morpion") && !locked && !hasSeen(tile.id);
+      const fresh = (tile.id === "rubik" || tile.id === "puzzle" || tile.id === "memory" || tile.id === "morpion" || tile.id === "explorer" || tile.id === "notre-date" || tile.id === "settings") && !locked && !hasSeen(tile.id);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "phone-tile" + (locked ? " is-locked" : "") + (fresh ? " tile-fresh" : "");
@@ -352,6 +369,7 @@
 
   try { localStorage.removeItem(STORAGE_JOINED); } catch (e) {}
   joined = readJoined();
+  try { document.body.dataset.theme = document.body.dataset.theme || localStorage.getItem("cecile-theme") || "rose"; } catch (e) {}
   buildMonths();
   buildDays();
   buildTiles();

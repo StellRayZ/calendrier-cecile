@@ -51,53 +51,53 @@
     explorer: {
       title: "Mes bouquets",
       icon: "▤",
-      width: 680,
-      height: 470,
+      width: 560,
+      height: 560,
       build: function (body, api) {
-        body.innerHTML =
-          '<div class="toolbar"><span class="path">Bureau \\ Mes bouquets</span>' +
-          '<button class="win-button" data-tool="refresh">Actualiser</button></div>' +
-          '<div class="file-grid"></div>';
-        const grid = body.querySelector(".file-grid");
+        const enabled = [];
+        bouquets.forEach(function (b, i) { if (isBouquetEnabled(b)) enabled.push(i); });
 
-        bouquets.forEach((b, i) => {
-          if (!isBouquetEnabled(b)) return;
-          const card = document.createElement("div");
-          card.className = "file-card";
-          card.tabIndex = 0;
-          card.innerHTML =
-            '<div class="fc-top"><span class="fc-glyph" style="color:' + b.accent + '">' + b.icon + "</span>" +
-            "<span class=\"fc-name\">" + b.file + "</span></div>" +
-            '<div class="fc-story">' + b.story + "</div>";
-          card.addEventListener("dblclick", () => api.openApp("bouquet", { index: i }));
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") api.openApp("bouquet", { index: i });
-          });
-          grid.appendChild(card);
-        });
-
-        const secret = document.createElement("div");
-        secret.className = "file-card";
-        secret.hidden = read("cecile-secret-found", "0") !== "1";
-        secret.innerHTML =
-          '<div class="fc-top"><span class="fc-glyph" style="color:#ff8fa8">♥</span>' +
-          '<span class="fc-name">un_secret.txt</span></div>' +
-          '<div class="fc-story">Un fichier qui n\'apparaît que si tu connais le code…</div>';
-        secret.addEventListener("dblclick", () => api.openApp("secret"));
-        grid.appendChild(secret);
-
-        function onSecret() {
-          secret.hidden = false;
-          write("cecile-secret-found", "1");
-          api.toast("un_secret.txt est apparu ♥");
+        if (!enabled.length) {
+          body.innerHTML = '<h1 class="app-heading">Mes bouquets</h1>' +
+            '<p class="app-empty">Aucun bouquet pour le moment…</p>';
+          return;
         }
-        document.addEventListener("cecile:secret", onSecret);
 
-        body.querySelector('[data-tool="refresh"]').addEventListener("click", () => {
-          api.toast("Liste actualisée ♥");
+        body.innerHTML =
+          '<h1 class="app-heading">Mes bouquets</h1>' +
+          '<p class="app-sub">Fais défiler tes bouquets avec les flèches ♥</p>' +
+          '<div class="gallery"><div class="gallery-stage"></div>' +
+          '<button type="button" class="gallery-arrow prev" aria-label="Bouquet précédent">‹</button>' +
+          '<button type="button" class="gallery-arrow next" aria-label="Bouquet suivant">›</button></div>' +
+          '<button type="button" class="win-button gallery-open"></button>';
+
+        const stage = body.querySelector(".gallery-stage");
+        const openBtn = body.querySelector(".gallery-open");
+        let cur = 0;
+        const controller = global.BouquetEngine.mount({
+          container: stage,
+          index: enabled[cur],
+          showControls: false,
+          showNav: false,
+          creatures: false,
+          plain: true,
+          preview: true
         });
 
-        return function () { document.removeEventListener("cecile:secret", onSecret); };
+        function refresh() {
+          controller.select(enabled[cur]);
+          openBtn.textContent = "Ouvrir « " + bouquets[enabled[cur]].name + " » ♥";
+        }
+        function go(delta) {
+          cur = (cur + delta + enabled.length) % enabled.length;
+          refresh();
+        }
+        body.querySelector(".gallery-arrow.prev").addEventListener("click", function () { go(-1); });
+        body.querySelector(".gallery-arrow.next").addEventListener("click", function () { go(1); });
+        openBtn.addEventListener("click", function () { api.openApp("bouquet", { index: enabled[cur] }); });
+        refresh();
+
+        return function () { controller.destroy(); };
       }
     },
 
